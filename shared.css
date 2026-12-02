@@ -8,6 +8,8 @@
 :root {
   --navy: #003363;        /* main nav, H3s */
   --navy-2: #1a4873;      /* nav hover */
+  --navy-3: #2d5f8f;      /* lighter navy: third service level, growth bars */
+  --olive-dark: #7a730a;  /* darkened olive: number band (white text 4.9:1) */
   --olive: #c0ba23;       /* breadcrumb strip, footer bar */
   --gold: #a3910f;        /* H2 headings */
   --gold-soft: #e9e3a6;   /* divider lines */
@@ -22,6 +24,7 @@
   --logo-blue: #1d5fa8;
   --logo-yellow: #f2c200;
   --logo-green: #3f7d2c;
+  --logo-green-dark: #3a7529; /* "Current" tag text (4.9:1 on its tint) */
   --radius: 10px;
 }
 
@@ -133,7 +136,6 @@ h3.sub {
   height: 1px; background: var(--gold-soft);
   border: 0; margin: 44px auto;
 }
-.lead { font-size: 17px; line-height: 1.7; color: #333; }
 p { margin: 0 0 14px; }
 
 /* ---------- Tables (directory) ---------- */
@@ -163,19 +165,13 @@ table.dir tbody tr:nth-child(even) { background: #f7f7f7; }
 }
 
 /* ---------- Common components ---------- */
-.btn {
-  display: inline-block; padding: 10px 18px; border-radius: 6px;
-  background: var(--navy); color: #fff; text-decoration: none; font-weight: 500;
-}
-.btn.alt { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
-.btn.gold { background: var(--olive); color: #fff; }
 .tag {
   display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .4px;
   text-transform: uppercase; padding: 2px 8px; border-radius: 20px;
   background: #eef2f7; color: var(--navy);
 }
-.tag.old { background: #f1f1f1; color: #777; }
-.tag.new { background: #e8f3e3; color: var(--logo-green); }
+.tag.old { background: #f1f1f1; color: var(--muted); }
+.tag.new { background: #e8f3e3; color: var(--logo-green-dark); }
 
 .logo-badge {
   display: inline-grid; place-items: center;

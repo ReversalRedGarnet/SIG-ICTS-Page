@@ -8,25 +8,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
 <style>
-  /* Option C: a long-scroll story, "where we came from -> where we are now -> where we're going" */
+  /* Page layout: long single page with section navigation */
   .opener { text-align: center; padding: 56px 0 40px; }
   .opener .logo-badge img { height: 96px; }
   .opener h1 { color: var(--navy); font-size: 38px; line-height: 1.2; margin: 20px auto 8px; font-weight: 700; }
-  .opener h1 em { font-style: normal; color: var(--gold); }
   .opener p { max-width: 720px; margin: 0 auto; font-size: 16px; color: var(--muted); }
-  .scrollcue { margin-top: 26px; color: var(--muted); font-size: 13px; }
 
   .layout { display: grid; grid-template-columns: 210px 1fr; gap: 48px; }
   .chapters { position: sticky; top: 16px; align-self: start; }
   .chapters ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   .chapters a { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: center; padding: 7px 8px; border-radius: 8px; color: #555; text-decoration: none; font-size: 14.5px; line-height: 1.3; }
-  .chapters a span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1.5px solid #d8d8d8; font-size: 12px; font-weight: 700; color: #888; }
+  .chapters a span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1.5px solid #d8d8d8; font-size: 12px; font-weight: 700; color: var(--muted); }
   .chapters a:hover { background: #f5f3e2; }
   .chapters a.active { color: var(--navy); font-weight: 700; }
   .chapters a.active span { background: var(--navy); border-color: var(--navy); color: #fff; }
 
   .chapter { padding: 10px 0 30px; scroll-margin-top: 20px; }
-  .kicker { color: var(--olive); font-weight: 700; letter-spacing: .8px; text-transform: uppercase; font-size: 12.5px; }
   main { min-width: 0; }
   main .text { max-width: 680px; }
 
@@ -43,15 +40,13 @@
   .ev.r::after { left: -8px; }
   .ev .box { display: inline-block; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; max-width: 340px; }
   .ev .yr { font-weight: 700; color: var(--gold); font-size: 20px; line-height: 1.2; }
-  .ev .yr.ph { display: inline-block; }
-  .org .top .ph { color: #3b3200; }
-  .ev h4 { margin: 2px 0 4px; color: var(--navy); font-size: 15.5px; }
+  .ev h3 { margin: 2px 0 4px; color: var(--navy); font-size: 15.5px; }
   .ev p { margin: 0; font-size: 14px; }
   .quote { max-width: 620px; margin: 24px auto 0; text-align: center; font-size: 18px; font-style: italic; color: #444; }
   .quote cite { display: block; margin-top: 8px; font-style: normal; font-size: 13.5px; color: var(--muted); }
 
   /* Numbers band */
-  .numbers { background: #7a730a; color: #fff; border-radius: 14px; padding: 30px 26px; margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 18px; text-align: center; }
+  .numbers { background: var(--olive-dark); color: #fff; border-radius: 14px; padding: 30px 26px; margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 18px; text-align: center; }
   .numbers b { display: block; font-size: 34px; line-height: 1.1; }
   .numbers span { font-size: 13.5px; opacity: .95; }
   .numbers .ph { background: rgba(0,0,0,.12); outline-color: #fff; color: #fff; }
@@ -63,7 +58,7 @@
   .lvl small { opacity: .85; font-size: 13px; }
   .lvl.l1 { width: 56%; }
   .lvl.l2 { width: 78%; background: var(--navy-2); }
-  .lvl.l3 { width: 100%; background: #2d5f8f; }
+  .lvl.l3 { width: 100%; background: var(--navy-3); }
 
   details.acc { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 8px; }
   details.acc summary { cursor: pointer; padding: 13px 16px; font-weight: 700; color: var(--navy); list-style: none; display: flex; justify-content: space-between; gap: 10px; }
@@ -91,7 +86,7 @@
 
   .steps { counter-reset: s; list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
   .steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 12px; }
-  .steps li::before { content: counter(s); width: 30px; height: 30px; border-radius: 50%; background: var(--olive); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .steps li::before { content: counter(s); width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; display: grid; place-items: center; }
   .video { position: relative; aspect-ratio: 16 / 9; background: #1d2b3a; border-radius: var(--radius); overflow: hidden; margin: 22px 0 6px; }
   .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .video-ph { position: absolute; inset: 0; display: grid; place-items: center; color: #cfd9e4; font-size: 15px; text-align: center; padding: 20px; }
@@ -103,14 +98,14 @@
   .growth { display: grid; gap: 8px; margin-top: 10px; }
   .growth .row { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: center; }
   .growth .lbl { font-weight: 700; color: var(--navy); }
-  .growth .bar { width: var(--w); min-width: 230px; background: linear-gradient(90deg, var(--navy), #2d5f8f); color: #fff; border-radius: 6px; padding: 7px 12px; font-size: 13.5px; }
+  .growth .bar { width: var(--w); min-width: 230px; background: linear-gradient(90deg, var(--navy), var(--navy-3)); color: #fff; border-radius: 6px; padding: 7px 12px; font-size: 13.5px; }
   .growth .bar b { font-size: 16px; margin-right: 4px; }
   .caption { font-size: 13.5px; color: var(--muted); margin-top: 10px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .chips span { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 5px 12px; font-size: 13.5px; color: var(--navy); }
   .values { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 10px; }
   .values span { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; font-size: 13px; text-align: center; line-height: 1.4; }
-  .values b { display: block; color: var(--gold); font-size: 15px; margin-bottom: 4px; }
+  .values b { display: block; color: var(--navy); font-size: 15px; margin-bottom: 4px; }
   .jpp { background: #f4f6ea; border-radius: var(--radius); padding: 18px 20px; margin-top: 22px; }
   .jpp p { margin: 0; }
 
@@ -119,8 +114,11 @@
     .chapters { position: sticky; top: 0; z-index: 20; background: var(--bg); margin: 0 -24px 10px; padding: 8px 24px; overflow-x: auto; border-bottom: 1px solid var(--line); }
     .chapters ol { display: flex; width: max-content; }
     .chapters a { white-space: nowrap; grid-template-columns: 26px auto; }
+    .chapter { scroll-margin-top: 70px; } /* clears the sticky section bar: 8+8px padding, 7+7px link padding, 28px circle, 1px border = 59px */
     .org .row { grid-template-columns: 1fr 1fr; border-top: 0; }
     .org .unit::before { display: none; }
+    .org .stem { display: none; }
+    .org .unit:nth-child(5) { grid-column: 1 / -1; }
     .pillars { grid-template-columns: 1fr 1fr; }
     .values { grid-template-columns: 1fr 1fr; }
   }
@@ -132,7 +130,7 @@
     .ev .box { max-width: none; display: block; }
     .numbers { grid-template-columns: 1fr 1fr; }
     .lvl.l1, .lvl.l2 { width: 100%; }
-    .growth .bar { min-width: 0; width: 100%; }
+    .growth .bar { min-width: 0; overflow-wrap: anywhere; } /* keeps --w; label wraps inside the bar */
   }
 </style>
 </head>
@@ -179,16 +177,16 @@
   </section>
 
   <div class="layout">
-    <aside class="chapters">
+    <nav class="chapters" aria-label="Page sections">
       <ol>
         <li><a href="#came-from"><span>1</span>History</a></li>
         <li><a href="#now"><span>2</span>Current Operations</a></li>
         <li><a href="#do"><span>3</span>Services</a></li>
-        <li><a href="#going"><span>4</span>Strategic Direction</a></li>
+        <li><a href="#going"><span>4</span>Strategic Direction 2026–2030</a></li>
         <li><a href="#who"><span>5</span>Organisation</a></li>
         <li><a href="#work"><span>6</span>Support, Documents and Contacts</a></li>
       </ol>
-    </aside>
+    </nav>
 
     <main>
       <!-- 1 -->
@@ -198,34 +196,34 @@
           <p>SIG ICT Services began as a small ICT unit in the Ministry of Finance, when internet and IT services were available to only a few ministries. In late 2010 the unit, then the ICT Support Unit (ICTSU), proposed a secure private network for all ministries in Honiara. In 2011 Cabinet mandated it as the central body for whole-of-government ICT.</p>
         </div>
 
-        <div class="era"><b>Establishment · 2003 – 2013</b></div>
+        <div class="era"><b>Establishment · 2003–2013</b></div>
         <div class="story">
-          <div class="ev l"><div class="box"><div class="yr">2003</div><h4>Australian support begins</h4><p>Australia begins supporting Solomon Islands Government ICT services.</p></div></div>
-          <div class="ev r"><div class="box"><div class="yr">2010</div><h4>Government network proposed</h4><p>The ICT Support Unit proposes a secure private network for all Honiara ministries. The proposal receives full government support.</p></div></div>
-          <div class="ev l"><div class="box"><div class="yr">2011</div><h4>Cabinet mandate</h4><p>Cabinet mandates the unit as the central body for whole-of-government ICT, with centralised budgets, integrated plans and consolidated technical officers.</p></div></div>
-          <div class="ev r"><div class="box"><div class="yr">2012</div><h4>Network construction begins</h4><p>Work on the Metropolitan Area Network begins in November, with AusAID funding and technical advice.</p></div></div>
-          <div class="ev l"><div class="box"><div class="yr">2013</div><h4>SIGConnect launched</h4><p>Acting Prime Minister Walter Folotalu launches SIGConnect in June, connecting all 85 government offices in Honiara. All public officers receive official email addresses.</p></div></div>
+          <div class="ev l"><div class="box"><div class="yr">2003</div><h3>Australian support begins</h3><p>Australia begins supporting Solomon Islands Government ICT services.</p></div></div>
+          <div class="ev r"><div class="box"><div class="yr">2010</div><h3>Government network proposed</h3><p>The ICT Support Unit proposes a secure private network for all Honiara ministries. The proposal receives full government support.</p></div></div>
+          <div class="ev l"><div class="box"><div class="yr">2011</div><h3>Cabinet mandate</h3><p>Cabinet mandates the unit as the central body for whole-of-government ICT, with centralised budgets, integrated plans and consolidated technical officers.</p></div></div>
+          <div class="ev r"><div class="box"><div class="yr">2012</div><h3>Network construction begins</h3><p>Work on the Metropolitan Area Network begins in November, with AusAID funding and technical advice.</p></div></div>
+          <div class="ev l"><div class="box"><div class="yr">2013</div><h3>SIGConnect launched</h3><p>Acting Prime Minister Walter Folotalu launches SIGConnect in June, connecting all 85 government offices in Honiara. All public officers receive official email addresses.</p></div></div>
         </div>
 
-        <div class="era"><b>Network Rollout · 2013 – 2018</b></div>
+        <div class="era"><b>Network Rollout · 2013–2018</b></div>
         <div class="story">
-          <div class="ev r"><div class="box"><div class="yr">2013–15</div><h4>Provincial rollout</h4><p>A government data centre and a disaster recovery site with NDMO are established, and links are extended to provincial centres. Rollout is completed in 2015.</p></div></div>
-          <div class="ev l"><div class="box"><div class="yr">2016</div><h4>Procedures issued</h4><p>The IS Development and Proprietary Software Procurement procedures are issued. By December, 5,350 users are connected across 110 agencies in Honiara and 48 in the provinces.</p></div></div>
-          <div class="ev r"><div class="box"><div class="yr">2018</div><h4>Security Operations Centre</h4><p>Security Operations Centre capacity and cyber incident response are strengthened with Australia's Cyber Cooperation Program (2018–2020).</p></div></div>
+          <div class="ev r"><div class="box"><div class="yr">2013–15</div><h3>Provincial rollout</h3><p>A government data centre and a disaster recovery site with NDMO are established, and links are extended to provincial centres. Rollout is completed in 2015.</p></div></div>
+          <div class="ev l"><div class="box"><div class="yr">2016</div><h3>Procedures issued</h3><p>The IS Development and Proprietary Software Procurement procedures are issued. By December, 5,350 users are connected across 110 agencies in Honiara and 48 in the provinces.</p></div></div>
+          <div class="ev r"><div class="box"><div class="yr">2018</div><h3>Security Operations Centre</h3><p>Security Operations Centre capacity and cyber incident response are strengthened with Australia's Cyber Cooperation Program (2018–2020).</p></div></div>
         </div>
 
-        <div class="era"><b>Strategy and Security · 2019 – 2023</b></div>
+        <div class="era"><b>Strategy and Security · 2019–2023</b></div>
         <div class="story">
-          <div class="ev l"><div class="box"><div class="yr">2019</div><h4>Five-Year ICT Strategic Plan</h4><p>The 2019–2023 Plan is launched, recording more than 6,000 connected users. The ICT Services building at Lengakiki is completed with Australian support.</p></div></div>
-          <div class="ev r"><div class="box"><div class="yr">2019</div><h4>Coral Sea Cable</h4><p>Solomon Islands' first submarine internet cable is completed in December, with a 730 km domestic cable to Auki, Noro and Taro.</p></div></div>
-          <div class="ev l"><div class="box"><div class="yr">2021</div><h4>ICT upgrade package</h4><p>Eight Australian-supported projects (about SBD 8.9 million) are launched in November. They include an IT service management system, Service Monitoring Centre upgrades and remote access for public servants.</p></div></div>
+          <div class="ev l"><div class="box"><div class="yr">2019</div><h3>Five-Year ICT Strategic Plan</h3><p>The 2019–2023 Plan is published, recording more than 6,000 connected users. The ICT Services building at Lengakiki is completed with Australian support.</p></div></div>
+          <div class="ev r"><div class="box"><div class="yr">2019</div><h3>Coral Sea Cable</h3><p>Solomon Islands' first submarine cable is completed in December, with a 730 km domestic network to Auki, Noro and Taro.</p></div></div>
+          <div class="ev l"><div class="box"><div class="yr">2021</div><h3>ICT upgrade package</h3><p>Eight Australian-supported projects (about SBD 8.9 million) are launched in November. They include an IT service management system, Service Monitoring Centre upgrades and remote access for public servants.</p></div></div>
         </div>
 
-        <div class="era"><b>Current Period · 2024 – 2026</b></div>
+        <div class="era"><b>Current Period · 2024–2026</b></div>
         <div class="story">
-          <div class="ev r"><div class="box"><div class="yr">2024</div><h4>Junior Professional Program</h4><p>The program begins. The first cohort of 10 SINU graduates completes placement in July.</p></div></div>
-          <div class="ev l"><div class="box"><div class="yr">2025</div><h4>Noro Data Centre and Digital Strategy</h4><p>The Noro Data Centre opens as the backup site for government systems, which SIG describes as the first provincial backup data facility in the Pacific. The Digital Strategy 2026–2030 is published in September.</p></div></div>
-          <div class="ev r"><div class="box"><div class="yr">2026</div><h4>Strategy implementation</h4><p>The Digital Strategy period begins. An agreement with MEHRD transfers hosting of SIEMIS to SIG ICT Services and adds four ICT positions.</p></div></div>
+          <div class="ev r"><div class="box"><div class="yr">2024</div><h3>Junior Professional Program</h3><p>The program begins. The first cohort of 10 SINU graduates is celebrated in July.</p></div></div>
+          <div class="ev l"><div class="box"><div class="yr">2025</div><h3>Noro Data Centre and Digital Strategy</h3><p>The Noro Data Centre opens as the backup site for government systems. SIG describes it as the first provincial backup data facility in the Pacific. The Digital Strategy 2026–2030 is published in September.</p></div></div>
+          <div class="ev r"><div class="box"><div class="yr">2026</div><h3>Strategy implementation</h3><p>The Digital Strategy period begins. An agreement with MEHRD transfers hosting of SIEMIS to SIG ICT Services and adds four ICT positions.</p></div></div>
         </div>
 
         <p class="quote"><span class="ph">Message from the Director (to be provided)</span><cite>Director, SIG ICT Services</cite></p>
@@ -236,12 +234,12 @@
       <!-- 2 -->
       <section class="chapter" id="now">
         <h2 class="sec">2. Current Operations</h2>
-        <div class="text"><p>SIGConnect connects government offices in all provinces. It carries core government systems for revenue, customs, payroll and HR, justice, policing, health and fisheries, all hosted in-country in the government private cloud.</p></div>
+        <div class="text"><p>SIGConnect connects government offices in all provinces. It carries core government systems for revenue, customs, payroll and HR, justice, policing, health and fisheries. These systems are all hosted in-country in the government private cloud.</p></div>
         <div class="numbers">
           <div><b>200+</b><span>government offices on SIGConnect, all provinces</span></div>
           <div><b>7,500+</b><span>daily active users</span></div>
-          <div><b>1st</b><span>provincial backup data centre in the Pacific (Noro, 2025)</span></div>
-          <div><b>30</b><span>Junior Professional Program graduates, 2024–25</span></div>
+          <div><b>1st</b><span>provincial backup data facility in the Pacific, as described by SIG (Noro, 2025)</span></div>
+          <div><b>30</b><span>Junior Professional Program graduates from the first three cohorts</span></div>
           <div><b>15</b><span>years as the central ICT provider (since 2011)</span></div>
           <div><b class="ph">#,###</b><span>helpdesk requests resolved per year</span></div>
         </div>
@@ -249,7 +247,7 @@
         <h3 class="sub">SIGConnect Growth</h3>
         <div class="growth">
           <div class="row"><span class="lbl">2013</span><span class="bar" style="--w:42%"><b>85</b> offices (Honiara)</span></div>
-          <div class="row"><span class="lbl">2016</span><span class="bar" style="--w:79%"><b>158</b> sites (110 Honiara, 48 provinces)</span></div>
+          <div class="row"><span class="lbl">2016</span><span class="bar" style="--w:79%"><b>158</b> agencies (110 Honiara, 48 provinces)</span></div>
           <div class="row"><span class="lbl">2025</span><span class="bar" style="--w:100%"><b>200+</b> offices (all provinces)</span></div>
         </div>
         <p class="caption">Users: 5,350 connected (2016); 6,000+ connected (2019); 7,500+ daily active (2025).</p>
@@ -258,7 +256,7 @@
         <div class="chips">
           <span>Customs (ASYCUDA)</span><span>Payroll &amp; HR (Aurion, HRMIS)</span><span>Government finance systems</span><span>Justice (JIMS)</span><span>Fisheries e-Port</span><span>Whole-of-government email</span><span>SIG Portal &amp; Mobile App</span>
         </div>
-        <p class="caption">Source: SIG and MoFT publications. <span class="ph">Confirm current list with Information Systems</span></p>
+        <p class="caption">Sources: Digital Strategy 2026–2030 and media reports (see fact-check). <span class="ph">Confirm current list with Information Systems</span></p>
       </section>
 
       <hr class="divider">
@@ -290,7 +288,7 @@
         <details class="acc"><summary>Data centres and government cloud</summary><div class="body">In-country hosting of ministry systems in the Honiara data centre, with backup and disaster recovery at the Noro Data Centre.</div></details>
         <details class="acc"><summary>Client support and helpdesk</summary><div class="body">Device, account and connectivity support for public officers, managed through the IT service management system.</div></details>
         <details class="acc"><summary>Cybersecurity</summary><div class="body">Threat monitoring, protection and incident response through the Security Operations Centre and Service Monitoring Centre.</div></details>
-        <details class="acc"><summary>Standards and ICT procurement</summary><div class="body">The SIG ICT Technical Standard and the Pre-Qualified Supplier arrangement for ICT purchases by ministries.</div></details>
+        <details class="acc"><summary>Standards and ICT procurement</summary><div class="body">The SIG ICT Technical Standard and the Pre-Qualified Arrangement for ICT purchases by ministries.</div></details>
         <details class="acc"><summary>Information systems and digital projects</summary><div class="body">Development, hosting and support of ministry systems, including SIEMIS, and delivery of digital transformation projects.</div></details>
 
         <h3 class="sub">Essential Services</h3>
@@ -303,11 +301,11 @@
       <section class="chapter" id="going">
         <h2 class="sec">4. Strategic Direction 2026–2030</h2>
         <div class="text">
-          <p>The SIG ICT Services Digital – Data, People, Technology and Cyber Strategy 2026–2030, published in September 2025, aims to transform the Solomon Islands Government into a digitally driven, efficient and transparent government.</p>
+          <p>The SIG ICT Services Digital – Data, People, Technology and Cyber Strategy 2026–2030 was published in September 2025. It aims to transform the Solomon Islands Government so that it is digitally driven, efficient and transparent.</p>
         </div>
         <div class="pillars">
           <div class="pillar"><div class="dot" style="background:var(--logo-blue)">D</div><b>Data</b><p>Secure, well-managed government data and cross-sector analytics.</p></div>
-          <div class="pillar"><div class="dot" style="background:#c9a300">P</div><b>People</b><p>ICT workforce development through education, training and professional growth.</p></div>
+          <div class="pillar"><div class="dot" style="background:var(--logo-yellow);color:var(--navy)">P</div><b>People</b><p>ICT workforce development through education, training and professional growth.</p></div>
           <div class="pillar"><div class="dot" style="background:var(--logo-green)">T</div><b>Technology</b><p>Service delivery built on SIGConnect and the government cloud.</p></div>
           <div class="pillar"><div class="dot" style="background:var(--navy)">C</div><b>Cyber</b><p>Protection of critical systems and data, resilience and awareness.</p></div>
         </div>
@@ -353,9 +351,9 @@
         <h2 class="sec">6. Support, Documents and Contacts</h2>
         <h3 class="sub" style="margin-top:6px">ICT Helpdesk (SIG Staff)</h3>
         <ol class="steps">
-          <li><div>Email <a href="mailto:helpdesk@sig.gov.sb">helpdesk@sig.gov.sb</a> with your name, ministry, extension and a description of the issue.</div></li>
-          <li><div>Or call (+677) 24580 / 27668 / 27667 during office hours.</div></li>
-          <li><div>Quote the ticket number in all follow-ups. <span class="ph">confirm process</span></div></li>
+          <li><div>Requests are sent by email to <a href="mailto:helpdesk@sig.gov.sb">helpdesk@sig.gov.sb</a>, with the officer's name, ministry, extension and a description of the issue.</div></li>
+          <li><div>Requests can also be made by phone on (+677) 24580 / 27668 / 27667 during office hours.</div></li>
+          <li><div>Each request receives a ticket number, which is quoted in all follow-ups. <span class="ph">confirm process</span></div></li>
         </ol>
         <p style="margin-top:12px">ICT equipment standards enquiries: <a href="mailto:ICTClientSupportTeam@sig.gov.sb">ICTClientSupportTeam@sig.gov.sb</a></p>
 
@@ -399,7 +397,7 @@
             <tr><th>Mailing address</th><td>P.O. Box 26, Honiara, Solomon Islands</td></tr>
             <tr><th>Phone</th><td>(+677) 24580 / 27668 / 27667</td></tr>
             <tr><th>Email</th><td><a href="mailto:helpdesk@sig.gov.sb">helpdesk@sig.gov.sb</a>, or use the <a href="https://solomons.gov.sb/contact/">portal contact form</a></td></tr>
-            <tr><th>Opening hours</th><td><span class="ph">Monday – Friday</span>, 8:00am – 4:30pm</td></tr>
+            <tr><th>Opening hours</th><td><span class="ph">Monday–Friday</span>, 8:00am–4:30pm</td></tr>
             <tr><th>Social media</th><td><a href="https://www.facebook.com/SIG-ICT-Services-102082184769481/">SIG ICT Services on Facebook</a></td></tr>
           </tbody>
         </table>
@@ -455,7 +453,11 @@
 <script>
   const links = [...document.querySelectorAll('.chapters a')];
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    if (e.isIntersecting) links.forEach(a => {
+      const on = a.getAttribute('href') === '#' + e.target.id;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
   }), { rootMargin: '-30% 0px -60% 0px' });
   document.querySelectorAll('.chapter').forEach(s => io.observe(s));
 </script>
