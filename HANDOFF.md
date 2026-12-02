@@ -17,9 +17,24 @@ David Air (Cybersecurity Technical Adviser, SIG-ICTS) asked the NextGen team to 
   - `index.html`: the mockup page (the chosen design, formerly "Option C")
   - `sources.html`: fact-check, listing every fact on the page with its status (Verified / Govt claim / To confirm) and source link
   - `shared.css`: portal chrome (header, navy menu, olive breadcrumb strip, footer) and shared components
+  - `AUDIT.md`: light audit of the mockup (facts, tone, design rules, links, accessibility, production clean-up), with a Fix log at the end recording what was changed
+  - `editor.js`: drag-and-drop edit mode for feedback sessions, opened by adding `?edit` to the page address. "Download index.html" gives a clean copy of the page and "Download changes" gives `changes.md`, a list of what was edited, moved, added or deleted.
   - `print/SIG-ICTS-OptionC-print.pdf`: 13 A4 print sheets (sheets 1 and 13 landscape)
   - `print/sheets/OptionC-sheet-01..13.png`: the same sheets as images
-- No build step. Plain HTML and CSS with relative paths. Logos, the intro video and the Roboto font load from the internet.
+- No build step. Plain HTML, CSS and JavaScript with relative paths. Logos, the intro video and the Roboto font load from the internet; edit mode also loads SortableJS from jsDelivr.
+
+## Status (3 December 2026)
+
+- All "Before Director review" findings in `AUDIT.md` are fixed, along with most accessibility and CSS findings (see the Fix log).
+- Visual check done at 1280, 850 and 360px wide, with three tweaks (V1–V3 in the Fix log).
+
+## Using edit mode in a feedback session
+
+1. Open the page with `?edit` on the end (e.g. `index.html?edit` in Live Preview, or the GitHub Pages address plus `?edit`). Click text to edit it; hover over an item to drag (↕), duplicate (+) or delete (×) it. Edits autosave in the browser.
+2. At the end of the session, click "Download index.html" and "Download changes".
+3. Replace `index.html` with the downloaded copy, check `git diff`, then update `sources.html` from `changes.md`. Any changed or new fact becomes "To confirm" unless it is already sourced.
+
+The exact-copy download needs the page served over http(s) (Live Preview or GitHub Pages), not opened as a file.
 
 ## Decisions made
 
@@ -57,8 +72,11 @@ David Air (Cybersecurity Technical Adviser, SIG-ICTS) asked the NextGen team to 
 
 ## Known gaps in the mockup
 
-- **Print sheets:** a placeholder crest and a text "SIG ICT Services" badge appear instead of the real logos. Fetching the logos failed, so the sheets need regenerating with Chrome available.
+- **Print sheets are out of date:** they predate the audit fixes and show a placeholder crest and a text "SIG ICT Services" badge instead of the real logos. Fetching the logos failed, so the sheets need regenerating with Chrome available.
 - **Map:** the Google Map is a placeholder ("keep the existing map embed from the current page").
+- **Before going live:** see the "Before going live" rows in `AUDIT.md`: P1–P16 (banner, placeholders, crest, Translate box, `href="#"` links, map, video note, fallbacks, page chrome), L1 (Ministry of Finance link, http only), and H11 (820px/900px breakpoint mismatch; marked Optional in the audit). Also:
+  - Remove the `<script src="editor.js" defer></script>` line from `index.html` and delete `editor.js`.
+  - `HANDOFF.md` and `AUDIT.md` are public in the repo; remove them or make the repo private if that matters.
 - **Fixes the live page needs anyway:**
   - The menu anchors `#service`, `#directory` and `#location` point to sections that are really named `#services`, `#dir` and `#add`.
   - The opening days are missing.
@@ -69,7 +87,7 @@ David Air (Cybersecurity Technical Adviser, SIG-ICTS) asked the NextGen team to 
 - 2011: Cabinet mandate. The unit began as a small unit in the Ministry of Finance, and Australia has supported it since 2003.
 - June 2013: SIGConnect launched (85 Honiara offices). Dec 2016: 5,350 users across 110 Honiara agencies and 48 in the provinces. 2019: more than 6,000 users. 2025: 200+ offices and 7,500+ daily active users.
 - 2018–20: Security Operations Centre built up with Australia's Cyber Cooperation Program. Nov 2021: eight-project ICT package (about SBD 8.9 million).
-- 2024: Junior Professional Program begins (30 graduates over 3 cohorts). Nov 2025: Noro Data Centre opens (AUD 1.3 million). Sept 2025: Digital Strategy 2026–2030 published. 2026: SIEMIS hosting agreement with MEHRD.
+- 2024: Junior Professional Program begins (30 graduates over 3 cohorts). Nov 2025: Noro Data Centre opens (AUD 1.3 million). Sept 2025: Digital Strategy 2026–2030 published. (The 2026 SIEMIS hosting agreement with MEHRD is now "To confirm"; see above.)
 - Director: Steve Erehiru (named in the 2025 strategy).
 
 ## Email reply to David (neatened draft; check whether it was sent)
@@ -98,10 +116,10 @@ David Air (Cybersecurity Technical Adviser, SIG-ICTS) asked the NextGen team to 
 
 ## Prompt to start a new chat
 
-> I'm continuing the SIG ICT Services page mockup. Read HANDOFF.md, index.html and sources.html in this repo first. Keep the formal tone, the portal look and the design rules listed in HANDOFF.md. Next I want to: [your next step].
+> I'm continuing the SIG ICT Services page mockup. Read HANDOFF.md, AUDIT.md, index.html and sources.html in this repo first. Keep the formal tone, the portal look and the design rules listed in HANDOFF.md. Next I want to: [your next step].
 
 Possible next steps:
-- Fill in the confirmed details as the team supplies them.
-- Regenerate the print sheets with the real logos.
+- Regenerate the print sheets with the real logos (and the audit fixes).
+- Fill in the confirmed details from SIG ICTS staff.
 - Draft the cover email to David or the Director, with the PDF attached.
-- Turn the mockup into the final WordPress-ready content.
+- Turn the mockup into a WordPress-ready version.
