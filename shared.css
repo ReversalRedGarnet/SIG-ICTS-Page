@@ -197,3 +197,6 @@ table.dir tbody tr:nth-child(even) { background: #f7f7f7; }
   h3.sub { font-size: 19px; }
   table.dir { font-size: 13.5px; }
 }
+@media (max-width: 640px) {
+  .translate { display: none; } /* mockup box would cover text on phones */
+}

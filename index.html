@@ -131,6 +131,7 @@
     .numbers { grid-template-columns: 1fr 1fr; }
     .lvl.l1, .lvl.l2 { width: 100%; }
     .growth .bar { min-width: 0; overflow-wrap: anywhere; } /* keeps --w; label wraps inside the bar */
+    .growth .bar-detail { display: none; } /* label fits on one line on phones */
   }
 </style>
 </head>
@@ -238,7 +239,7 @@
         <div class="numbers">
           <div><b>200+</b><span>government offices on SIGConnect, all provinces</span></div>
           <div><b>7,500+</b><span>daily active users</span></div>
-          <div><b>1st</b><span>provincial backup data facility in the Pacific, as described by SIG (Noro, 2025)</span></div>
+          <div><b>1st</b><span>provincial backup data facility in the Pacific, according to SIG</span></div>
           <div><b>30</b><span>Junior Professional Program graduates from the first three cohorts</span></div>
           <div><b>15</b><span>years as the central ICT provider (since 2011)</span></div>
           <div><b class="ph">#,###</b><span>helpdesk requests resolved per year</span></div>
@@ -246,9 +247,9 @@
 
         <h3 class="sub">SIGConnect Growth</h3>
         <div class="growth">
-          <div class="row"><span class="lbl">2013</span><span class="bar" style="--w:42%"><b>85</b> offices (Honiara)</span></div>
-          <div class="row"><span class="lbl">2016</span><span class="bar" style="--w:79%"><b>158</b> agencies (110 Honiara, 48 provinces)</span></div>
-          <div class="row"><span class="lbl">2025</span><span class="bar" style="--w:100%"><b>200+</b> offices (all provinces)</span></div>
+          <div class="row"><span class="lbl">2013</span><span class="bar" style="--w:42%"><b>85</b> offices<span class="bar-detail"> (Honiara)</span></span></div>
+          <div class="row"><span class="lbl">2016</span><span class="bar" style="--w:79%"><b>158</b> agencies<span class="bar-detail"> (110 Honiara, 48 provinces)</span></span></div>
+          <div class="row"><span class="lbl">2025</span><span class="bar" style="--w:100%"><b>200+</b> offices<span class="bar-detail"> (all provinces)</span></span></div>
         </div>
         <p class="caption">Users: 5,350 connected (2016); 6,000+ connected (2019); 7,500+ daily active (2025).</p>
 

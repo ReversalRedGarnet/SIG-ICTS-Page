@@ -195,3 +195,9 @@ _3 December 2026. Only index.html, sources.html and AUDIT.md were edited. All 7 
 - **F6:** No Wayback copy of solomons.gov.sb/?p=70428 was found (the wider archive search was offline). Row 74 is now "To confirm" with that note. The page text is kept, and the item is added to "Still to confirm" in HANDOFF.md.
 - **F10a:** The live page uses no term for the relationship; it sits under MoFT in its breadcrumb and web address. The page and the row now say "part of the Ministry of Finance and Treasury" (Verified: live page placement and the MoFT-published Digital Strategy).
 - **F10b:** The Partnership row is now Verified. Telebere, Mar 2025 says "with support from the Solomon Islands-Australia Partnership, launched the JPP". Page unchanged.
+
+### Visual check (3 December 2026)
+
+- **V1:** Noro number tile label changed to "provincial backup data facility in the Pacific, according to SIG". "1st" is kept; the timeline and sources.html are unchanged.
+- **V2:** The bracketed detail in each SIGConnect growth bar is wrapped in `<span class="bar-detail">`. At 640px and below `.bar-detail` is hidden, so each label ("85 offices", "158 agencies", "200+ offices") fits on one line; desktop is unchanged.
+- **V3:** The mockup "Translate »" box is hidden at 640px and below (new media query at the end of shared.css); wider screens are unchanged.
