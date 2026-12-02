@@ -52,6 +52,7 @@ David Air (Cybersecurity Technical Adviser, SIG-ICTS) asked the NextGen team to 
 - **Helpdesk figures:** requests resolved per year (placeholder tile).
 - **Office details:** opening days (Mon–Fri?) and the helpdesk ticket process.
 - **Systems Hosted list:** which systems are still current (check with Information Systems).
+- **MEHRD agreement (2026):** SIEMIS hosting moved to SIG ICT Services and four ICT positions added. The only source (MoFT vacancy notice) is offline and no Wayback copy was found on 3 Dec 2026; confirm with Information Systems.
 - **Other material:** past Directors and years (Smith Iniakwala was Director around 2019), photos (building, data centre, JPP graduates), and anything from David's NextGen history briefing.
 
 ## Known gaps in the mockup

@@ -187,3 +187,11 @@ _3 December 2026. Only index.html, sources.html and AUDIT.md were edited. All 7 
 - **D2:** New `--olive-dark: #7a730a` in shared.css, used by the number band.
 - **D3:** New `--navy-3: #2d5f8f`, used by the third service level and the growth-bar gradient.
 - **T6:** The style-block comment now reads "Page layout: long single page with section navigation".
+
+### Third pass (3 December 2026): sources checked, index.html, sources.html, HANDOFF.md
+
+- **F3:** Section 2 now reads "…systems for customs, payroll and HR, justice, health and fisheries. Key systems are hosted in-country in the government private cloud." "Revenue" and "policing" are removed because their only source is a 2013 vehicle licensing system. Row 84 adds health (CT scanning machine, Digital Strategy p. 8) and "key systems" on the in-country cloud (p. 8). Row 85 adds a background note that the 2013 Drivers and Vehicle Licensing system was used by IRD and the Police.
+- **F5:** Supported. Row 58 adds that the proposal received "full and unreserved Government support" (Scoop, June 2013). Page unchanged.
+- **F6:** No Wayback copy of solomons.gov.sb/?p=70428 was found (the wider archive search was offline). Row 74 is now "To confirm" with that note. The page text is kept, and the item is added to "Still to confirm" in HANDOFF.md.
+- **F10a:** The live page uses no term for the relationship; it sits under MoFT in its breadcrumb and web address. The page and the row now say "part of the Ministry of Finance and Treasury" (Verified: live page placement and the MoFT-published Digital Strategy).
+- **F10b:** The Partnership row is now Verified. Telebere, Mar 2025 says "with support from the Solomon Islands-Australia Partnership, launched the JPP". Page unchanged.
