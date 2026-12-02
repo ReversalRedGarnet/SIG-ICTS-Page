@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIG ICT Services – ideas canvas (sketch)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<!-- The page's own styles are copied in here at runtime from index.html -->
+<style id="page-css"></style>
+<style>
+  /* ---------- Ideas canvas: a free-form sketch board built from index.html ---------- */
+  html, body { height: 100%; }
+  body.cv { overflow: hidden; background: #e9edf1; }
+  .cv-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: var(--navy); color: #fff;
+    font: 500 12.5px/1.2 Roboto, Arial, sans-serif; padding: 6px 10px; display: flex; flex-direction: column; gap: 5px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+  .cv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .cv-bar b.cv-title { font-size: 13.5px; margin-right: 8px; }
+  .cv-bar .cv-note-text { opacity: .8; font-weight: 400; margin-right: 8px; }
+  .cv-bar button, .cv-bar label.cv-btn { font: inherit; color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28);
+    border-radius: 5px; padding: 5px 8px; cursor: pointer; }
+  .cv-bar button:hover, .cv-bar label.cv-btn:hover { background: rgba(255,255,255,.24); }
+  .cv-bar button:disabled { opacity: .4; cursor: default; }
+  .cv-bar button[aria-pressed="true"] { background: #fff; color: var(--navy); }
+  .cv-sep { width: 1px; height: 20px; background: rgba(255,255,255,.3); margin: 0 4px; }
+  .cv-status { opacity: .85; font-weight: 400; margin-left: 6px; }
+  .cv-swatch { width: 20px; height: 20px; padding: 0 !important; border-radius: 50% !important; border: 2px solid rgba(255,255,255,.7) !important; }
+  .cv-swatch.none { background: repeating-linear-gradient(45deg, #fff 0 4px, #d33 4px 6px) !important; }
+  .cv-sel-only { display: contents; }
+  body:not(.cv-has-sel) .cv-sel-only button { opacity: .4; pointer-events: none; }
+  #cvFile { display: none; }
+
+  .cv-viewport { position: absolute; left: 0; right: 0; bottom: 0; overflow: auto; }
+  .cv-sizer { position: relative; }
+  .cv-board { position: absolute; left: 0; top: 0; transform-origin: 0 0;
+    background-color: #f4f6f8; background-image: radial-gradient(#c9d2dc 1px, transparent 1px); background-size: 24px 24px; }
+
+  .cv-card { position: absolute; box-sizing: border-box; padding: 12px 14px; border-radius: 8px; cursor: move; touch-action: none; }
+  .cv-card:hover { outline: 1px dashed rgba(0,51,99,.45); outline-offset: 2px; }
+  .cv-card.sel { outline: 2px solid #1d5fa8; outline-offset: 2px; }
+  .cv-card.editing { cursor: text; outline: 2px solid #f2c200; }
+  .cv-card:not(.editing) .cv-body { pointer-events: none; user-select: none; -webkit-user-select: none; }
+  .cv-card.cv-dark { color: #fff; }
+  .cv-card.cv-dark h2.sec, .cv-card.cv-dark h3, .cv-card.cv-dark b { color: #fff; }
+  .cv-body { min-height: 1em; }
+  .cv-body:focus { outline: none; }
+  .cv-body > :first-child { margin-top: 0; }
+  .cv-body > :last-child { margin-bottom: 0; }
+  .cv-body .text { max-width: 680px; }
+  .cv-body .opener { padding: 10px 0; }
+  .cv-body .story::before { display: block; }
+  .cv-split.numbers, .cv-split.pillars, .cv-split.values { grid-template-columns: 1fr; }
+  .cv-split .ev { width: 100%; left: 0; text-align: left; padding: 0; }
+  .cv-split .ev::after, .cv-split.story::before { display: none; }
+  .cv-split .ev .box { max-width: none; display: block; }
+  .cv-note { box-shadow: 0 2px 6px rgba(0,0,0,.15); font-size: 14px; }
+  .cv-box .cv-body, .cv-image .cv-body { height: 100%; }
+  .cv-image { padding: 0; overflow: hidden; }
+  .cv-image img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .cv-resize { position: absolute; right: -6px; bottom: -6px; width: 14px; height: 14px; border-radius: 3px; background: #1d5fa8;
+    border: 2px solid #fff; cursor: nwse-resize; display: none; }
+  .cv-card.sel .cv-resize { display: block; }
+  .cv-loading { position: absolute; left: 40px; top: 40px; font-size: 15px; color: var(--muted); }
+
+  @media print {
+    .cv-bar { display: none; }
+    body.cv { overflow: visible; background: #fff; }
+    .cv-viewport { position: static; overflow: visible; }
+    .cv-card.sel, .cv-card:hover { outline: none; }
+    .cv-resize { display: none !important; }
+  }
+</style>
+</head>
+<body class="cv">
+<div class="cv-bar" id="cvBar">
+  <div class="cv-row">
+    <b class="cv-title">Ideas canvas</b>
+    <span class="cv-note-text">Sketch only: nothing here changes index.html.</span>
+    <button type="button" data-act="add-text">+ Text</button>
+    <button type="button" data-act="add-heading">+ Heading</button>
+    <button type="button" data-act="add-note">+ Note</button>
+    <button type="button" data-act="add-box">+ Box</button>
+    <button type="button" data-act="add-image">+ Image</button>
+    <span class="cv-sep"></span>
+    <button type="button" data-act="zoom-out" title="Zoom out">−</button>
+    <button type="button" data-act="zoom-fit" id="cvZoom" title="Fit everything on screen">Fit</button>
+    <button type="button" data-act="zoom-in" title="Zoom in">+</button>
+    <button type="button" data-act="snap" id="cvSnap" aria-pressed="true" title="Snap positions to an 8px grid">Snap</button>
+    <span class="cv-sep"></span>
+    <button type="button" data-act="undo" id="cvUndo" title="Undo (Ctrl+Z)">Undo</button>
+    <button type="button" data-act="redo" id="cvRedo" title="Redo (Ctrl+Y)">Redo</button>
+    <span class="cv-sep"></span>
+    <button type="button" data-act="save-file" title="Download the board as a file you can open again later">Save board</button>
+    <label class="cv-btn" title="Open a board file saved earlier">Open board<input type="file" id="cvFile" accept=".json,application/json"></label>
+    <button type="button" data-act="print" title="Print or save as PDF">Print / PDF</button>
+    <button type="button" data-act="reset" title="Throw the board away and rebuild it from index.html">Start again</button>
+    <span class="cv-status" id="cvStatus" aria-live="polite"></span>
+  </div>
+  <div class="cv-row">
+    <span class="cv-note-text">Selected item:</span>
+    <span class="cv-sel-only">
+      <button type="button" class="cv-swatch none" data-bg="" title="No background"></button>
+      <button type="button" class="cv-swatch" data-bg="#ffffff" style="background:#fff" title="White"></button>
+      <button type="button" class="cv-swatch" data-bg="var(--panel)" style="background:var(--panel)" title="Light grey"></button>
+      <button type="button" class="cv-swatch" data-bg="var(--gold-soft)" style="background:var(--gold-soft)" title="Soft gold"></button>
+      <button type="button" class="cv-swatch" data-bg="#fff6b8" style="background:#fff6b8" title="Note yellow"></button>
+      <button type="button" class="cv-swatch" data-bg="var(--navy)" style="background:var(--navy)" title="Navy"></button>
+      <button type="button" class="cv-swatch" data-bg="var(--navy-3)" style="background:var(--navy-3)" title="Light navy"></button>
+      <button type="button" class="cv-swatch" data-bg="var(--olive)" style="background:var(--olive)" title="Olive"></button>
+      <button type="button" class="cv-swatch" data-bg="var(--olive-dark)" style="background:var(--olive-dark)" title="Dark olive"></button>
+      <button type="button" class="cv-swatch" data-bg="var(--gold)" style="background:var(--gold)" title="Gold"></button>
+      <button type="button" class="cv-swatch" data-bg="var(--logo-blue)" style="background:var(--logo-blue)" title="Logo blue"></button>
+      <button type="button" class="cv-swatch" data-bg="var(--logo-yellow)" style="background:var(--logo-yellow)" title="Logo yellow"></button>
+      <button type="button" class="cv-swatch" data-bg="var(--logo-green)" style="background:var(--logo-green)" title="Logo green"></button>
+      <span class="cv-sep"></span>
+      <button type="button" data-act="edit" title="Edit the text (or double-click the item)">Edit text</button>
+      <button type="button" data-act="split" title="Break a group (tiles, timeline, chips…) into separate pieces">Split</button>
+      <button type="button" data-act="front" title="Bring to front">Front</button>
+      <button type="button" data-act="back" title="Send to back">Back</button>
+      <button type="button" data-act="duplicate" title="Duplicate (Ctrl+D)">Duplicate</button>
+      <button type="button" data-act="delete" title="Delete (Delete key)">Delete</button>
+    </span>
+  </div>
+</div>
+
+<div class="cv-viewport" id="cvViewport">
+  <div class="cv-sizer" id="cvSizer">
+    <div class="cv-board" id="cvBoard"><div class="cv-loading">Loading the page…</div></div>
+  </div>
+</div>
+
+<script>
+/* Ideas canvas for the SIG ICT Services page.
+   Builds a free-form board from index.html: every block can be dragged anywhere,
+   resized, recoloured from the portal palette, edited, split, duplicated or deleted,
+   and new text, notes, boxes and images can be added. It is a sketch for brainstorming:
+   nothing here changes index.html. Agreed ideas are rebuilt in index.html afterwards.
+   Plain JavaScript, no build step; needs to be served over http(s) (Live Preview or GitHub Pages). */
+(function () {
+  'use strict';
+
+  var STORE_KEY = 'sig-icts-canvas:' + location.pathname;
+  var GAP = 16, COL_GAP = 80, MARGIN = 60, SECTION_W = 774, OPENER_W = 1032;
+  var ZOOMS = [0.2, 0.25, 0.33, 0.5, 0.67, 0.8, 1, 1.25, 1.5, 2];
+  var SPLITTABLE = '.numbers, .chips, .pillars, .values, .story, .growth, ol.steps, .levels, .text, .cv-group';
+  var DARK = ['var(--navy)', 'var(--navy-3)', 'var(--olive-dark)', 'var(--gold)', 'var(--logo-blue)', 'var(--logo-green)'];
+
+  var board = document.getElementById('cvBoard');
+  var sizer = document.getElementById('cvSizer');
+  var viewport = document.getElementById('cvViewport');
+  var bar = document.getElementById('cvBar');
+  var zoom = 0.5, snap = true, selected = null, editing = null, nextId = 1;
+  var history = [], pos = -1, saveTimer = null;
+
+  function all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+  function status(msg) { document.getElementById('cvStatus').textContent = msg; }
+  function snapTo(v) { return snap ? Math.round(v / 8) * 8 : Math.round(v); }
+
+  /* Remove scripts and inline event handlers from any HTML put on the board. */
+  function sanitise(root) {
+    all(root, 'script').forEach(function (s) { s.remove(); });
+    all(root, '*').forEach(function (el) {
+      Array.prototype.slice.call(el.attributes).forEach(function (a) {
+        if (/^on/i.test(a.name)) el.removeAttribute(a.name);
+        if ((a.name === 'href' || a.name === 'src') && /^\s*javascript:/i.test(a.value)) el.removeAttribute(a.name);
+      });
+    });
+  }
+
+  /* ---------- cards ---------- */
+  function cardData(el) {
+    var body = el.querySelector('.cv-body');
+    return {
+      id: el.dataset.id, kind: el.dataset.kind,
+      x: parseFloat(el.style.left) || 0, y: parseFloat(el.style.top) || 0,
+      w: parseFloat(el.style.width) || 300, h: el.style.height ? parseFloat(el.style.height) : null,
+      z: parseInt(el.style.zIndex, 10) || 1, bg: el.dataset.bg || '', html: body ? body.innerHTML : ''
+    };
+  }
+
+  function makeCard(d) {
+    var el = document.createElement('div');
+    el.className = 'cv-card cv-' + d.kind;
+    el.dataset.id = d.id || String(nextId++);
+    el.dataset.kind = d.kind;
+    el.style.left = d.x + 'px';
+    el.style.top = d.y + 'px';
+    el.style.width = d.w + 'px';
+    if (d.h) el.style.height = d.h + 'px';
+    el.style.zIndex = d.z || 1;
+    setBg(el, d.bg || '');
+    var body = document.createElement('div');
+    body.className = 'cv-body';
+    body.innerHTML = d.html || '';
+    sanitise(body);
+    el.appendChild(body);
+    var rs = document.createElement('span');
+    rs.className = 'cv-resize';
+    rs.title = 'Drag to resize';
+    el.appendChild(rs);
+    var n = parseInt(el.dataset.id, 10);
+    if (n >= nextId) nextId = n + 1;
+    board.appendChild(el);
+    return el;
+  }
+
+  function setBg(el, bg) {
+    el.dataset.bg = bg;
+    el.style.background = bg || 'transparent';
+    el.classList.toggle('cv-dark', DARK.indexOf(bg) !== -1);
+  }
+
+  function cards() { return all(board, '.cv-card'); }
+  function boardData() { return { v: 1, cards: cards().map(cardData) }; }
+
+  function render(data) {
+    stopEditing();
+    select(null);
+    board.innerHTML = '';
+    nextId = 1;
+    (data.cards || []).forEach(makeCard);
+    resizeBoard();
+  }
+
+  /* ---------- building the board from index.html ---------- */
+  function buildFromPage() {
+    return fetch('index.html', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (text) {
+      var doc = new DOMParser().parseFromString(text, 'text/html');
+      var pageStyle = doc.querySelector('head style');
+      document.getElementById('page-css').textContent = pageStyle ? pageStyle.textContent : '';
+      all(doc, 'details').forEach(function (d) { d.setAttribute('open', ''); });   // show accordion bodies on the board
+      return (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { return doc; });
+    }).then(function (doc) {
+      board.innerHTML = '';
+      nextId = 1;
+      var x = MARGIN;
+
+      function place(html, colX, y, w, bg) {
+        var el = makeCard({ kind: 'page', x: colX, y: y, w: w, html: html, bg: bg });
+        return y + el.offsetHeight + GAP;
+      }
+
+      var opener = doc.querySelector('.opener');
+      if (opener) { place(opener.outerHTML, x, MARGIN, OPENER_W, 'var(--bg)'); x += OPENER_W + COL_GAP; }
+
+      all(doc, 'main > section.chapter').forEach(function (sec) {
+        var y = MARGIN;
+        var kids = Array.prototype.slice.call(sec.children);
+        for (var i = 0; i < kids.length; i++) {
+          var k = kids[i];
+          if (k.matches('details.acc')) {
+            var group = '<div class="cv-group">';
+            while (i < kids.length && kids[i].matches('details.acc')) { group += kids[i].outerHTML; i++; }
+            i--;
+            y = place(group + '</div>', x, y, SECTION_W, 'var(--bg)');
+          } else {
+            y = place(k.outerHTML, x, y, SECTION_W, 'var(--bg)');
+          }
+        }
+        x += SECTION_W + COL_GAP;
+      });
+      return boardData();
+    });
+  }
+
+  function resizeBoard() {
+    var w = 1600, h = 1200;
+    cards().forEach(function (c) {
+      w = Math.max(w, c.offsetLeft + c.offsetWidth + 400);
+      h = Math.max(h, c.offsetTop + c.offsetHeight + 400);
+    });
+    board.style.width = w + 'px';
+    board.style.height = h + 'px';
+    board.style.transform = 'scale(' + zoom + ')';
+    sizer.style.width = Math.ceil(w * zoom) + 'px';
+    sizer.style.height = Math.ceil(h * zoom) + 'px';
+    document.getElementById('cvZoom').textContent = Math.round(zoom * 100) + '%';
+  }
+
+  function setZoom(z, keepCentre) {
+    var cx = (viewport.scrollLeft + viewport.clientWidth / 2) / zoom;
+    var cy = (viewport.scrollTop + viewport.clientHeight / 2) / zoom;
+    zoom = Math.min(2, Math.max(0.1, z));
+    resizeBoard();
+    if (keepCentre) {
+      viewport.scrollLeft = cx * zoom - viewport.clientWidth / 2;
+      viewport.scrollTop = cy * zoom - viewport.clientHeight / 2;
+    }
+  }
+
+  function zoomFit() {
+    var maxX = 0;
+    cards().forEach(function (c) { maxX = Math.max(maxX, c.offsetLeft + c.offsetWidth); });
+    setZoom(Math.max(0.1, Math.min(1, (viewport.clientWidth - 40) / (maxX + MARGIN))), false);
+    viewport.scrollLeft = 0;
+    viewport.scrollTop = 0;
+  }
+
+  /* ---------- history and saving ---------- */
+  function commit() {
+    var json = JSON.stringify(boardData());
+    if (json === history[pos]) return;
+    history = history.slice(0, pos + 1);
+    history.push(json);
+    if (history.length > 80) history.shift();
+    pos = history.length - 1;
+    updateButtons();
+    resizeBoard();
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveLocal, 300);
+  }
+
+  function saveLocal() {
+    try {
+      localStorage.setItem(STORE_KEY, history[pos]);
+      status('Saved in this browser');
+    } catch (e) {
+      status('Not saved in the browser (too large or blocked). Use "Save board".');
+    }
+  }
+
+  function undo() { stopEditing(); if (pos > 0) { pos--; render(JSON.parse(history[pos])); updateButtons(); saveLocal(); } }
+  function redo() { stopEditing(); if (pos < history.length - 1) { pos++; render(JSON.parse(history[pos])); updateButtons(); saveLocal(); } }
+  function updateButtons() {
+    document.getElementById('cvUndo').disabled = pos <= 0;
+    document.getElementById('cvRedo').disabled = pos >= history.length - 1;
+  }
+
+  function download(name, text, type) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: type }));
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  /* ---------- selection and editing ---------- */
+  function select(el) {
+    if (selected && selected !== el) selected.classList.remove('sel');
+    selected = el;
+    if (el) el.classList.add('sel');
+    document.body.classList.toggle('cv-has-sel', !!el);
+  }
+
+  function startEditing(el) {
+    if (!el || el.dataset.kind === 'box' || el.dataset.kind === 'image') return;
+    stopEditing();
+    select(el);
+    editing = el;
+    el.classList.add('editing');
+    var body = el.querySelector('.cv-body');
+    body.setAttribute('contenteditable', 'true');
+    body.focus();
+  }
+
+  function stopEditing() {
+    if (!editing) return;
+    var body = editing.querySelector('.cv-body');
+    body.removeAttribute('contenteditable');
+    editing.classList.remove('editing');
+    editing = null;
+    if (window.getSelection) window.getSelection().removeAllRanges();
+    commit();
+  }
+
+  /* ---------- adding things ---------- */
+  function visibleSpot() {
+    return {
+      x: snapTo(viewport.scrollLeft / zoom + 80),
+      y: snapTo(viewport.scrollTop / zoom + 80)
+    };
+  }
+  function topZ() { return cards().reduce(function (m, c) { return Math.max(m, parseInt(c.style.zIndex, 10) || 1); }, 1) + 1; }
+
+  function addCard(kind) {
+    var p = visibleSpot(), d = { kind: kind, x: p.x, y: p.y, z: topZ() };
+    if (kind === 'text') { d.w = 320; d.html = '<p>New text</p>'; }
+    if (kind === 'heading') { d.w = 520; d.html = '<h2 class="sec">New heading</h2>'; }
+    if (kind === 'note') { d.w = 220; d.bg = '#fff6b8'; d.html = '<p>Note</p>'; }
+    if (kind === 'box') { d.w = 240; d.h = 140; d.bg = 'var(--gold-soft)'; d.html = ''; }
+    if (kind === 'image') {
+      var url = window.prompt('Image address (https://…). Leave empty to choose a file from this computer:', '');
+      if (url === null) return;
+      if (url.trim()) { d.w = 320; d.h = 220; d.html = '<img alt="" src="' + url.trim().replace(/"/g, '&quot;') + '">'; }
+      else { pickImageFile(d); return; }
+    }
+    var el = makeCard(d);
+    select(el);
+    commit();
+    if (kind === 'text' || kind === 'heading' || kind === 'note') startEditing(el);
+  }
+
+  function pickImageFile(d) {
+    var input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = function () {
+      var f = input.files && input.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        d.w = 320; d.h = 220; d.html = '<img alt="" src="' + r.result + '">';
+        select(makeCard(d));
+        commit();
+        if (f.size > 1500000) status('Large image: the browser may not be able to autosave it. Use "Save board".');
+      };
+      r.readAsDataURL(f);
+    };
+    input.click();
+  }
+
+  function duplicate(el) {
+    var d = cardData(el);
+    d.id = null; d.x += 24; d.y += 24; d.z = topZ();
+    var c = makeCard(d);
+    select(c);
+    commit();
+  }
+
+  function remove(el) { if (el === editing) stopEditing(); el.remove(); select(null); commit(); }
+
+  /* Break a group (tiles, timeline, chips…) into one card per piece. */
+  function split(el) {
+    var body = el.querySelector('.cv-body');
+    var root = body.firstElementChild;
+    if (!root || !root.matches(SPLITTABLE) || root.children.length < 2) {
+      status('Only groups such as tiles, timelines, chips, steps or accordions can be split');
+      return;
+    }
+    var pieces = Array.prototype.slice.call(root.children);
+    var baseX = parseFloat(el.style.left), baseY = parseFloat(el.style.top), width = parseFloat(el.style.width);
+    var pieceW = root.matches('.chips, .values, .numbers, .pillars') ? Math.max(160, Math.floor(width / 3) - GAP) : width;
+    var perRow = Math.max(1, Math.floor((width + GAP) / (pieceW + GAP)));
+    var z = parseInt(el.style.zIndex, 10) || 1, bg = el.dataset.bg, rowH = 0, x = baseX, y = baseY, col = 0;
+    el.remove();
+    pieces.forEach(function (p) {
+      var wrapper = root.cloneNode(false);
+      wrapper.classList.add('cv-split');
+      wrapper.appendChild(p.cloneNode(true));
+      var c = makeCard({ kind: 'page', x: snapTo(x), y: snapTo(y), w: pieceW, z: z, bg: bg, html: wrapper.outerHTML });
+      rowH = Math.max(rowH, c.offsetHeight);
+      col++;
+      if (col >= perRow) { col = 0; x = baseX; y += rowH + GAP; rowH = 0; } else { x += pieceW + GAP; }
+    });
+    select(null);
+    commit();
+    status('Split into ' + pieces.length + ' pieces');
+  }
+
+  /* ---------- pointer: drag, resize, select ---------- */
+  var drag = null;
+
+  board.addEventListener('pointerdown', function (e) {
+    var card = e.target.closest('.cv-card');
+    if (!card) { stopEditing(); select(null); return; }
+    if (card === editing && !e.target.classList.contains('cv-resize')) return;   // let the text cursor work
+    if (editing && card !== editing) stopEditing();
+    select(card);
+    var resizing = e.target.classList.contains('cv-resize');
+    drag = {
+      card: card, resizing: resizing, startX: e.clientX, startY: e.clientY,
+      x: parseFloat(card.style.left), y: parseFloat(card.style.top),
+      w: card.offsetWidth, h: card.offsetHeight, moved: false
+    };
+    card.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+
+  board.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = (e.clientX - drag.startX) / zoom, dy = (e.clientY - drag.startY) / zoom;
+    if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 3) return;
+    drag.moved = true;
+    var c = drag.card;
+    if (drag.resizing) {
+      c.style.width = Math.max(60, snapTo(drag.w + dx)) + 'px';
+      var k = c.dataset.kind;
+      if (k === 'box' || k === 'image' || c.style.height) c.style.height = Math.max(40, snapTo(drag.h + dy)) + 'px';
+    } else {
+      c.style.left = Math.max(0, snapTo(drag.x + dx)) + 'px';
+      c.style.top = Math.max(0, snapTo(drag.y + dy)) + 'px';
+    }
+  });
+
+  function endDrag() {
+    if (!drag) return;
+    var moved = drag.moved;
+    drag = null;
+    if (moved) commit();
+  }
+  board.addEventListener('pointerup', endDrag);
+  board.addEventListener('pointercancel', endDrag);
+
+  board.addEventListener('dblclick', function (e) {
+    var card = e.target.closest('.cv-card');
+    if (card) startEditing(card);
+  });
+
+  /* links and accordions on the board should not navigate or toggle unless editing */
+  board.addEventListener('click', function (e) {
+    var card = e.target.closest('.cv-card');
+    if (!card || card !== editing) { e.preventDefault(); return; }
+    if (e.target.closest('a') || e.target.closest('summary')) e.preventDefault();
+  }, true);
+
+  board.addEventListener('paste', function (e) {
+    if (!editing) return;
+    e.preventDefault();
+    var text = (e.clipboardData || window.clipboardData).getData('text/plain') || '';
+    document.execCommand('insertText', false, text);
+  });
+
+  viewport.addEventListener('wheel', function (e) {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    setZoom(zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1), true);
+  }, { passive: false });
+
+  document.addEventListener('keydown', function (e) {
+    var mod = e.ctrlKey || e.metaKey;
+    if (mod && (e.key === 'z' || e.key === 'Z') && !editing) { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
+    if (mod && (e.key === 'y' || e.key === 'Y') && !editing) { e.preventDefault(); redo(); return; }
+    if (e.key === 'Escape') { if (editing) stopEditing(); else select(null); return; }
+    if (editing || !selected || e.target.closest('input')) return;
+    if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); remove(selected); return; }
+    if (mod && (e.key === 'd' || e.key === 'D')) { e.preventDefault(); duplicate(selected); return; }
+    if (e.key === 'Enter') { e.preventDefault(); startEditing(selected); return; }
+    var step = e.shiftKey ? 40 : 8, moves = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (moves) {
+      e.preventDefault();
+      selected.style.left = Math.max(0, parseFloat(selected.style.left) + moves[0] * step) + 'px';
+      selected.style.top = Math.max(0, parseFloat(selected.style.top) + moves[1] * step) + 'px';
+      commit();
+    }
+  });
+
+  /* ---------- toolbar ---------- */
+  bar.addEventListener('mousedown', function (e) { if (e.target.closest('button') && editing) e.preventDefault(); });
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.bg !== undefined) { if (selected) { setBg(selected, b.dataset.bg); commit(); } return; }
+    var act = b.dataset.act;
+    if (act && act.indexOf('add-') === 0) { stopEditing(); addCard(act.slice(4)); return; }
+    switch (act) {
+      case 'zoom-in': setZoom(ZOOMS.filter(function (z) { return z > zoom + 0.001; })[0] || 2, true); break;
+      case 'zoom-out': setZoom(ZOOMS.filter(function (z) { return z < zoom - 0.001; }).pop() || 0.1, true); break;
+      case 'zoom-fit': zoomFit(); break;
+      case 'snap': snap = !snap; b.setAttribute('aria-pressed', snap ? 'true' : 'false'); break;
+      case 'undo': undo(); break;
+      case 'redo': redo(); break;
+      case 'save-file': stopEditing(); download('sig-icts-canvas.json', history[pos], 'application/json'); status('Board file downloaded'); break;
+      case 'print': stopEditing(); select(null); window.print(); break;
+      case 'reset':
+        if (!window.confirm('Throw this board away and rebuild it from index.html?')) return;
+        try { localStorage.removeItem(STORE_KEY); } catch (err) { /* ignore */ }
+        start(true);
+        break;
+      case 'edit': if (selected) startEditing(selected); break;
+      case 'split': if (selected) { stopEditing(); split(selected); } break;
+      case 'front': if (selected) { selected.style.zIndex = topZ(); commit(); } break;
+      case 'back':
+        if (selected) {
+          var min = cards().reduce(function (m, c) { return Math.min(m, parseInt(c.style.zIndex, 10) || 1); }, 1);
+          cards().forEach(function (c) { c.style.zIndex = (parseInt(c.style.zIndex, 10) || 1) - min + 2; });
+          selected.style.zIndex = 1;
+          commit();
+        }
+        break;
+      case 'duplicate': if (selected) { stopEditing(); duplicate(selected); } break;
+      case 'delete': if (selected) remove(selected); break;
+    }
+  });
+
+  document.getElementById('cvFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var data = JSON.parse(r.result);
+        if (!data || !Array.isArray(data.cards)) throw new Error('not a board file');
+        render(data);
+        commit();
+        status('Board opened');
+      } catch (err) { status('That file is not a canvas board'); }
+    };
+    r.readAsText(f);
+    this.value = '';
+  });
+
+  /* ---------- start ---------- */
+  function fitBarOffset() { viewport.style.top = bar.offsetHeight + 'px'; }
+  window.addEventListener('resize', fitBarOffset);
+
+  function loadPageStylesOnly() {
+    return fetch('index.html', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (text) {
+      var doc = new DOMParser().parseFromString(text, 'text/html');
+      var st = doc.querySelector('head style');
+      document.getElementById('page-css').textContent = st ? st.textContent : '';
+    });
+  }
+
+  function start(fresh) {
+    fitBarOffset();
+    var saved = null;
+    if (!fresh) { try { saved = localStorage.getItem(STORE_KEY); } catch (e) { saved = null; } }
+    var p;
+    if (saved) {
+      p = loadPageStylesOnly().then(function () { render(JSON.parse(saved)); status('Restored your last board'); });
+    } else {
+      p = buildFromPage().then(function () { status('Built from index.html'); });
+    }
+    return p.then(function () {
+      history = [];
+      pos = -1;
+      commit();
+      setZoom(0.4, false);       // the opener and the first sections fill the screen; "Fit" shows everything
+      viewport.scrollLeft = 0;
+      viewport.scrollTop = 0;
+    }).catch(function (err) {
+      board.innerHTML = '<div class="cv-loading">Could not load index.html. Open this page through Live Preview or GitHub Pages, not as a file. (' + err.message + ')</div>';
+      status('Could not load index.html');
+    });
+  }
+
+  window.SIGCanvas = {
+    ready: start(false),
+    data: boardData,
+    split: function (id) { var el = board.querySelector('.cv-card[data-id="' + id + '"]'); if (el) split(el); },
+    add: addCard,
+    undo: undo
+  };
+})();
+</script>
+</body>
+</html>

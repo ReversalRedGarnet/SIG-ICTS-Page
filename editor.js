@@ -5,6 +5,9 @@
    (e.g. index.html?edit); without it this script does nothing.
 
    - Click text to edit it; drag the ↕ handle to reorder items.
+   - Hover an item for + (duplicate / add another) and × (delete);
+     paragraphs count as items. Sections can be removed with ×.
+   - Select words and press "Link…" to add, change or remove a link.
    - Download index.html: a clean copy of the page. When the page is
      served over http(s) the copy is built from the original file, so
      everything outside the edited content stays byte-for-byte the same.
@@ -224,6 +227,22 @@
       if (!(prev && prev.matches('details.acc'))) g++;
       mark(d, 'acc-' + g);
     });
+    /* Free-standing paragraphs (not inside another item): a run of sibling <p>s is one list. */
+    var pg = -1, lastP = null;
+    all(root, 'main p').forEach(function (p) {
+      for (var a = p.parentElement; a && a !== root; a = a.parentElement) {
+        if (a.hasAttribute('data-editor-item') && a.getAttribute('data-editor-in') !== 'sections') return;
+      }
+      var prev = p.previousElementSibling;
+      if (!(prev && prev === lastP)) pg++;
+      mark(p, 'para-' + pg);
+      lastP = p;
+    });
+  }
+
+  function linksOf(el) {
+    return all(el, 'a[href]').filter(function (a) { return !a.closest('[data-editor-ui]'); })
+      .map(function (a) { return a.getAttribute('href'); });
   }
 
   function readOriginals(root) {
@@ -232,7 +251,7 @@
       orig.titles[s.id] = h ? stripNum(textOf(h)) : s.id;
     });
     all(root, '[data-editor-leaf]').forEach(function (el) {
-      orig.leaf[el.getAttribute('data-editor-leaf')] = { text: textOf(el), section: sectionOf(el), h2: el.matches('h2.sec') };
+      orig.leaf[el.getAttribute('data-editor-leaf')] = { text: textOf(el), section: sectionOf(el), h2: el.matches('h2.sec'), links: linksOf(el) };
     });
     all(root, '[data-editor-item]').forEach(function (el) {
       var key = el.getAttribute('data-editor-in');
@@ -418,6 +437,46 @@
     commit();
   }
 
+  /* Remove a whole section, its side-nav link and divider; the rest are renumbered. */
+  function removeSection(section) {
+    var title = labelOf(section);
+    if (!window.confirm('Remove the section “' + title + '”? Undo brings it back.')) return;
+    var a = wrap.querySelector('.chapters a[href="#' + section.id + '"]');
+    var ol = a && a.closest('ol');
+    if (a) {
+      var pat = wsPattern(ol);
+      ol.removeChild(a.parentElement);
+      rewhite(ol, pat);
+    }
+    section.parentNode.removeChild(section);
+    normalizeMain();
+    renumber();
+    commit();
+  }
+
+  /* Add, change or remove a link on the selected text (toolbar "Link…" button). */
+  function editLink() {
+    var sel = window.getSelection();
+    var node = sel && sel.rangeCount ? sel.getRangeAt(0).commonAncestorContainer : null;
+    var leaf = closestLeaf(node);
+    if (!leaf) { status('Select some text in the page first'); return; }
+    var el = node.nodeType === 1 ? node : node.parentElement;
+    var a = el.closest('a');
+    if (a && leaf.contains(a)) {
+      var href = window.prompt('Link address (leave empty to remove the link):', a.getAttribute('href') || '');
+      if (href === null) return;
+      href = href.trim();
+      if (href) a.setAttribute('href', href);
+      else { while (a.firstChild) a.parentNode.insertBefore(a.firstChild, a); a.parentNode.removeChild(a); }
+    } else {
+      if (sel.isCollapsed) { status('Select the words to turn into a link'); return; }
+      var url = window.prompt('Link address for the selected text:', 'https://');
+      if (!url || !url.trim() || url.trim() === 'https://') return;
+      document.execCommand('createLink', false, url.trim());
+    }
+    commit();
+  }
+
   /* ---------- change tracking ---------- */
   function lis(a) {
     var len = [], prev = [], best = -1;
@@ -432,13 +491,20 @@
   }
 
   function computeChanges() {
-    var res = { text: [], moved: [], added: [], deleted: [], marks: [] };
+    var res = { text: [], links: [], moved: [], added: [], deleted: [], marks: [] };
     all(wrap, '[data-editor-leaf]').forEach(function (el) {
       var o = orig.leaf[el.getAttribute('data-editor-leaf')];
       if (!o) return;
       var cur = textOf(el);
       var before = o.h2 ? stripNum(o.text) : o.text, after = o.h2 ? stripNum(cur) : cur;   // section numbers are tracked as moves
-      if (before !== after) { res.text.push({ section: sectionOf(el), before: before, after: after }); res.marks.push(el); }
+      var changed = false;
+      if (before !== after) { res.text.push({ section: sectionOf(el), before: before, after: after }); changed = true; }
+      var curLinks = linksOf(el);
+      if ((o.links || []).join('\n') !== curLinks.join('\n')) {
+        res.links.push({ section: sectionOf(el), label: short(cur), before: o.links || [], after: curLinks });
+        changed = true;
+      }
+      if (changed) res.marks.push(el);
     });
     Object.keys(orig.lists).forEach(function (key) {
       if (key === 'nav') return;
@@ -473,7 +539,7 @@
     all(wrap, '.ed-changed').forEach(function (el) { el.classList.remove('ed-changed'); });
     var res = computeChanges();
     res.marks.forEach(function (el) { el.classList.add('ed-changed'); });
-    var n = res.text.length + res.moved.length + res.added.length + res.deleted.length;
+    var n = res.text.length + res.links.length + res.moved.length + res.added.length + res.deleted.length;
     if (ui.count) ui.count.textContent = n ? n + (n === 1 ? ' change' : ' changes') : 'No changes';
     return res;
   }
@@ -484,13 +550,20 @@
     var q = function (s) { return '“' + s + '”'; };
     var lines = ['# Edit-mode changes: SIG ICT Services page', '',
       'Generated ' + new Date().toLocaleString('en-GB') + ' from ' + location.href.split('?')[0] + '.', ''];
-    if (!r.text.length && !r.moved.length && !r.added.length && !r.deleted.length) {
+    if (!r.text.length && !r.links.length && !r.moved.length && !r.added.length && !r.deleted.length) {
       lines.push('No changes.');
       return lines.join('\n') + '\n';
     }
     if (r.text.length) {
       lines.push('## Text changed', '');
       r.text.forEach(function (c) { lines.push('- ' + c.section + ' – ' + q(c.before) + ' → ' + q(c.after)); });
+      lines.push('');
+    }
+    if (r.links.length) {
+      lines.push('## Links changed', '');
+      r.links.forEach(function (c) {
+        lines.push('- ' + c.section + ' – in ' + q(c.label) + ': ' + (c.before.join(', ') || 'no link') + ' → ' + (c.after.join(', ') || 'no link'));
+      });
       lines.push('');
     }
     if (r.moved.length) {
@@ -625,8 +698,10 @@
       bar.setAttribute('data-editor-ui', '');
       bar.setAttribute('contenteditable', 'false');
       bar.appendChild(makeButton('ed-handle', '↕', key === 'sections' ? 'Drag to move this section' : 'Drag to move'));
-      if (key !== 'sections' && key !== 'nav') {
-        bar.appendChild(makeButton('ed-dup', '+', 'Duplicate'));
+      if (key === 'sections') {
+        bar.appendChild(makeButton('ed-del', '×', 'Remove this section'));
+      } else if (key !== 'nav') {
+        bar.appendChild(makeButton('ed-dup', '+', 'Duplicate (add another)'));
         bar.appendChild(makeButton('ed-del', '×', 'Delete'));
       }
       host.insertBefore(bar, host.firstChild);
@@ -736,6 +811,7 @@
     add('text', 'Edit text: on', function () { setEditable(!textOn); }, 'Turn text editing on or off');
     add('undo', 'Undo', undo, 'Undo (Ctrl+Z)');
     add('redo', 'Redo', redo, 'Redo (Ctrl+Y)');
+    add('link', 'Link…', editLink, 'Add, change or remove a link on the selected text');
     add('dlHtml', 'Download index.html', function () {
       download('index.html', cleanHTML(), 'text/html');
       status(sourceText !== null ? 'index.html downloaded' : 'Downloaded (built from the live page; serve over http for an exact copy)');
@@ -750,6 +826,8 @@
     ui.status.setAttribute('aria-live', 'polite');
     bar.appendChild(ui.status);
     ui.text.setAttribute('aria-pressed', 'true');
+    /* keep the text selection when a toolbar button is pressed (needed for "Link…") */
+    bar.addEventListener('mousedown', function (e) { if (e.target.closest('button')) e.preventDefault(); });
     document.body.appendChild(bar);
     document.body.classList.add('ed-mode');
   }
@@ -848,7 +926,9 @@
         var item = b.closest('[data-editor-item]');
         if (!item) return;
         if (b.classList.contains('ed-dup')) duplicate(item);
-        else if (b.classList.contains('ed-del')) removeItem(item);
+        else if (b.classList.contains('ed-del')) {
+          if (item.getAttribute('data-editor-in') === 'sections') removeSection(item); else removeItem(item);
+        }
         return;
       }
       if (t.closest && t.closest('.ed-bar')) { e.preventDefault(); return; }

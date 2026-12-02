@@ -19,6 +19,7 @@ David Air (Cybersecurity Technical Adviser, SIG-ICTS) asked the NextGen team to 
   - `shared.css`: portal chrome (header, navy menu, olive breadcrumb strip, footer) and shared components
   - `AUDIT.md`: light audit of the mockup (facts, tone, design rules, links, accessibility, production clean-up), with a Fix log at the end recording what was changed
   - `editor.js`: drag-and-drop edit mode for feedback sessions, opened by adding `?edit` to the page address. "Download index.html" gives a clean copy of the page and "Download changes" gives `changes.md`, a list of what was edited, moved, added or deleted.
+  - `canvas.html`: ideas canvas for free brainstorming. It lays the page's blocks out on a large board that can be rearranged freely, like Canva or draw.io. It is a sketchpad only and does not change `index.html`.
   - `print/SIG-ICTS-OptionC-print.pdf`: 13 A4 print sheets (sheets 1 and 13 landscape)
   - `print/sheets/OptionC-sheet-01..13.png`: the same sheets as images
 - No build step. Plain HTML, CSS and JavaScript with relative paths. Logos, the intro video and the Roboto font load from the internet; edit mode also loads SortableJS from jsDelivr.
@@ -30,11 +31,25 @@ David Air (Cybersecurity Technical Adviser, SIG-ICTS) asked the NextGen team to 
 
 ## Using edit mode in a feedback session
 
-1. Open the page with `?edit` on the end (e.g. `index.html?edit` in Live Preview, or the GitHub Pages address plus `?edit`). Click text to edit it; hover over an item to drag (↕), duplicate (+) or delete (×) it. Edits autosave in the browser.
+1. Open the page with `?edit` on the end (e.g. `index.html?edit` in Live Preview, or the GitHub Pages address plus `?edit`). Edits autosave in the browser.
+   - Click text to edit it.
+   - Hover over an item to drag it (↕), duplicate it (+) or delete it (×). Paragraphs work the same way, so + on a paragraph adds a new one below it.
+   - On a section, × removes the whole section, with its menu entry. Undo brings it back.
+   - To add or change a link, select the text (or click inside an existing link) and click "Link…". Leaving the address empty removes the link.
 2. At the end of the session, click "Download index.html" and "Download changes".
 3. Replace `index.html` with the downloaded copy, check `git diff`, then update `sources.html` from `changes.md`. Any changed or new fact becomes "To confirm" unless it is already sourced.
 
-The exact-copy download needs the page served over http(s) (Live Preview or GitHub Pages), not opened as a file.
+The exact-copy download needs the page served over http(s) (Live Preview or GitHub Pages), not opened as a file. `changes.md` also lists changed links.
+
+## Using the ideas canvas (brainstorming)
+
+Edit mode keeps the page's structure. The canvas is for trying layouts freely.
+
+1. Open `canvas.html` (in Live Preview or on GitHub Pages). Every block of the page appears as a card on a large board, with one column per section.
+2. Drag cards anywhere, resize them from the bottom-right corner and double-click to edit text. Use "Split" to break a card into its parts, the swatches to change a background, and "+ Text", "+ Heading", "+ Note", "+ Box" and "+ Image" to add new things. Zoom with the −/+ buttons or Ctrl and the mouse wheel.
+3. The board autosaves in the browser. "Save board" downloads it as a file that can be sent to someone else and loaded with "Open board". "Print / PDF" prints the board. "Start again" rebuilds it from the current `index.html`.
+
+The canvas never changes `index.html`. Ideas agreed on the board are then made on the real page, by hand or in edit mode.
 
 ## Decisions made
 
@@ -75,7 +90,7 @@ The exact-copy download needs the page served over http(s) (Live Preview or GitH
 - **Print sheets are out of date:** they predate the audit fixes and show a placeholder crest and a text "SIG ICT Services" badge instead of the real logos. Fetching the logos failed, so the sheets need regenerating with Chrome available.
 - **Map:** the Google Map is a placeholder ("keep the existing map embed from the current page").
 - **Before going live:** see the "Before going live" rows in `AUDIT.md`: P1–P16 (banner, placeholders, crest, Translate box, `href="#"` links, map, video note, fallbacks, page chrome), L1 (Ministry of Finance link, http only), and H11 (820px/900px breakpoint mismatch; marked Optional in the audit). Also:
-  - Remove the `<script src="editor.js" defer></script>` line from `index.html` and delete `editor.js`.
+  - Remove the `<script src="editor.js" defer></script>` line from `index.html` and delete `editor.js` and `canvas.html`.
   - `HANDOFF.md` and `AUDIT.md` are public in the repo; remove them or make the repo private if that matters.
 - **Fixes the live page needs anyway:**
   - The menu anchors `#service`, `#directory` and `#location` point to sections that are really named `#services`, `#dir` and `#add`.
