@@ -201,3 +201,16 @@ _3 December 2026. Only index.html, sources.html and AUDIT.md were edited. All 7 
 - **V1:** Noro number tile label changed to "provincial backup data facility in the Pacific, according to SIG". "1st" is kept; the timeline and sources.html are unchanged.
 - **V2:** The bracketed detail in each SIGConnect growth bar is wrapped in `<span class="bar-detail">`. At 640px and below `.bar-detail` is hidden, so each label ("85 offices", "158 agencies", "200+ offices") fits on one line; desktop is unchanged.
 - **V3:** The mockup "Translate »" box is hidden at 640px and below (new media query at the end of shared.css); wider screens are unchanged.
+
+### Peer review (3 December 2026): Sections 4 and 5 removed; index.html, sources.html, HANDOFF.md
+
+- **Removed from index.html:** Section 4 "Strategic Direction 2026–2030" (`#going`: strategy summary, four pillars, SIGConnect Modernisation, Core Values) and Section 5 "Organisation" (`#who`: org chart, Next Gen Junior Professional Program panel), with their side-nav links and the two extra dividers. "Support, Documents and Contacts" is now Section 4 (id `work` kept); the side nav and H2s run 1–4. They may return later; the old version is in git history.
+- **CSS deleted (index.html style block):** `.pillars`, `.pillar` (and `.pillar .dot`, `b`, `p`), all `.org` rules, `.values` and `.jpp`, plus their rules in the 900px media query. grep confirmed nothing else on the page used them. The "growth bars, chips" comment was updated to match.
+- **sources.html:** the third table is now "3–4. Services, Support and Contacts". Five rows whose claims are no longer on the page (strategy vision/focus areas/core values, SIGConnect modernisation, Director's name, JPP description and graduates' employers, JPP Partnership support) moved, unchanged, to a new table "Not on the page (Sections 4 and 5 removed, 3 December 2026)".
+- **P7 no longer exists on the page:** the "or 'Infrastructure Systems'?" placeholder went with the org chart, leaving 6 `.ph` placeholders. The team-name question stays open in HANDOFF.md. Findings that referred to the removed sections (for example H6, H13, D1) no longer apply to the page.
+
+### Seven teams (3 December 2026): index.html, sources.html, HANDOFF.md
+
+- **Section 3:** "Service Catalogue" renamed "Teams", with the intro "SIG ICT Services delivers its services through seven teams." The seven catalogue dropdowns were replaced by one per confirmed team (Onsite Support, Client Services, Desktop Support, Information Systems, Cybersecurity, Infrastructure, Networking), same markup, first one open. Every fact from the old catalogue appears in a team text; only the word "collaboration" and the general "connectivity support" were not carried over. The three service levels and their official texts are unchanged.
+- **Section 4:** the Express Directory table is unchanged; its intro line gains the placeholder "To be updated to the seven current teams and their extensions" (7 `.ph` placeholders on the page again).
+- **sources.html:** the "Service list" row is replaced by "Seven teams" (Verified, staff confirmation) and "Team descriptions" (To confirm). The "Team names and extensions" row now covers the Express Directory only, marked out of date, and the "Network Infrastructure vs Infrastructure Systems" row is reworded for the new Infrastructure and Networking teams.

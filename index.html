@@ -67,23 +67,6 @@
   details.acc[open] summary::after { content: "–"; }
   details.acc .body { padding: 0 16px 14px; }
 
-  .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
-  .pillar { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; text-align: center; }
-  .pillar .dot { width: 44px; height: 44px; border-radius: 50%; margin: 0 auto 8px; display: grid; place-items: center; font-weight: 700; color: #fff; }
-  .pillar b { color: var(--navy); display: block; }
-  .pillar p { font-size: 13.5px; margin: 4px 0 0; }
-
-  /* Org chart */
-  .org { margin-top: 18px; text-align: center; }
-  .org .top { display: inline-block; background: var(--navy); color: #fff; border-radius: 10px; padding: 12px 22px; }
-  .org .top small, .org .unit small { display: block; font-size: 12.5px; opacity: .85; }
-  .org .stem { width: 2px; height: 22px; background: #c9c9c9; margin: 0 auto; }
-  .org .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; border-top: 2px solid #c9c9c9; padding-top: 20px; position: relative; }
-  .org .unit { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 10px; font-size: 13.5px; position: relative; }
-  .org .unit::before { content: ""; position: absolute; top: -22px; left: 50%; width: 2px; height: 20px; background: #c9c9c9; }
-  .org .unit b { color: var(--navy); display: block; line-height: 1.3; }
-  .org .unit small { color: var(--muted); opacity: 1; margin-top: 4px; }
-
   .steps { counter-reset: s; list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
   .steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 12px; }
   .steps li::before { content: counter(s); width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; display: grid; place-items: center; }
@@ -94,7 +77,7 @@
   .map-ph { background: #e9edf1; border-radius: var(--radius); min-height: 220px; display: grid; place-items: center; color: #6a7783; font-size: 14px; margin-top: 14px; }
 
 
-  /* growth bars, chips, values, Next Gen panel */
+  /* growth bars, chips */
   .growth { display: grid; gap: 8px; margin-top: 10px; }
   .growth .row { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: center; }
   .growth .lbl { font-weight: 700; color: var(--navy); }
@@ -103,11 +86,6 @@
   .caption { font-size: 13.5px; color: var(--muted); margin-top: 10px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .chips span { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 5px 12px; font-size: 13.5px; color: var(--navy); }
-  .values { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 10px; }
-  .values span { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; font-size: 13px; text-align: center; line-height: 1.4; }
-  .values b { display: block; color: var(--navy); font-size: 15px; margin-bottom: 4px; }
-  .jpp { background: #f4f6ea; border-radius: var(--radius); padding: 18px 20px; margin-top: 22px; }
-  .jpp p { margin: 0; }
 
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; gap: 0; }
@@ -115,12 +93,6 @@
     .chapters ol { display: flex; width: max-content; }
     .chapters a { white-space: nowrap; grid-template-columns: 26px auto; }
     .chapter { scroll-margin-top: 70px; } /* clears the sticky section bar: 8+8px padding, 7+7px link padding, 28px circle, 1px border = 59px */
-    .org .row { grid-template-columns: 1fr 1fr; border-top: 0; }
-    .org .unit::before { display: none; }
-    .org .stem { display: none; }
-    .org .unit:nth-child(5) { grid-column: 1 / -1; }
-    .pillars { grid-template-columns: 1fr 1fr; }
-    .values { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 640px) {
     .opener h1 { font-size: 28px; }
@@ -183,9 +155,7 @@
         <li><a href="#came-from"><span>1</span>History</a></li>
         <li><a href="#now"><span>2</span>Current Operations</a></li>
         <li><a href="#do"><span>3</span>Services</a></li>
-        <li><a href="#going"><span>4</span>Strategic Direction 2026–2030</a></li>
-        <li><a href="#who"><span>5</span>Organisation</a></li>
-        <li><a href="#work"><span>6</span>Support, Documents and Contacts</a></li>
+        <li><a href="#work"><span>4</span>Support, Documents and Contacts</a></li>
       </ol>
     </nav>
 
@@ -283,14 +253,15 @@
           <iframe src="https://www.youtube.com/embed/ceKyByFJA-k" title="Introduction to SIG ICT Services" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
 
-        <h3 class="sub">Service Catalogue</h3>
-        <details class="acc" open><summary>Government network (SIGConnect)</summary><div class="body">Secure government network connecting over 200 offices in all provinces, including internet access.</div></details>
-        <details class="acc"><summary>Email, accounts and collaboration</summary><div class="body">Official email and user accounts for public officers, with secure remote access.</div></details>
-        <details class="acc"><summary>Data centres and government cloud</summary><div class="body">In-country hosting of ministry systems in the Honiara data centre, with backup and disaster recovery at the Noro Data Centre.</div></details>
-        <details class="acc"><summary>Client support and helpdesk</summary><div class="body">Device, account and connectivity support for public officers, managed through the IT service management system.</div></details>
-        <details class="acc"><summary>Cybersecurity</summary><div class="body">Threat monitoring, protection and incident response through the Security Operations Centre and Service Monitoring Centre.</div></details>
-        <details class="acc"><summary>Standards and ICT procurement</summary><div class="body">The SIG ICT Technical Standard and the Pre-Qualified Arrangement for ICT purchases by ministries.</div></details>
-        <details class="acc"><summary>Information systems and digital projects</summary><div class="body">Development, hosting and support of ministry systems, including SIEMIS, and delivery of digital transformation projects.</div></details>
+        <h3 class="sub">Teams</h3>
+        <p>SIG ICT Services delivers its services through seven teams.</p>
+        <details class="acc" open><summary>Onsite Support</summary><div class="body">Attends ministry offices to install, move and repair ICT equipment, and resolves issues that cannot be fixed remotely.</div></details>
+        <details class="acc"><summary>Client Services</summary><div class="body">The first point of contact for public officers. Receives requests through the ICT Helpdesk, logs and tracks them in the IT service management system, and manages official email and user accounts.</div></details>
+        <details class="acc"><summary>Desktop Support</summary><div class="body">Sets up, maintains and repairs computers, printers and standard software. Applies the SIG ICT Technical Standard and advises ministries on ICT purchases under the Pre-Qualified Arrangement.</div></details>
+        <details class="acc"><summary>Information Systems</summary><div class="body">Develops, hosts and supports ministry systems, including SIEMIS, and delivers digital transformation projects.</div></details>
+        <details class="acc"><summary>Cybersecurity</summary><div class="body">Monitors threats, protects government systems and data, and responds to incidents through the Security Operations Centre and Service Monitoring Centre.</div></details>
+        <details class="acc"><summary>Infrastructure</summary><div class="body">Runs the Honiara data centre and the government private cloud that host ministry systems, with backup and disaster recovery at the Noro Data Centre. Provides secure remote access for public officers.</div></details>
+        <details class="acc"><summary>Networking</summary><div class="body">Runs SIGConnect, the secure government network connecting over 200 offices in all provinces, including internet access and network equipment.</div></details>
 
         <h3 class="sub">Essential Services</h3>
         <p>SIG ICT Services provides essential support for public services and government service delivery. It does not deal with the general public.</p>
@@ -299,57 +270,8 @@
       <hr class="divider">
 
       <!-- 4 -->
-      <section class="chapter" id="going">
-        <h2 class="sec">4. Strategic Direction 2026–2030</h2>
-        <div class="text">
-          <p>The SIG ICT Services Digital – Data, People, Technology and Cyber Strategy 2026–2030 was published in September 2025. It aims to transform the Solomon Islands Government so that it is digitally driven, efficient and transparent.</p>
-        </div>
-        <div class="pillars">
-          <div class="pillar"><div class="dot" style="background:var(--logo-blue)">D</div><b>Data</b><p>Secure, well-managed government data and cross-sector analytics.</p></div>
-          <div class="pillar"><div class="dot" style="background:var(--logo-yellow);color:var(--navy)">P</div><b>People</b><p>ICT workforce development through education, training and professional growth.</p></div>
-          <div class="pillar"><div class="dot" style="background:var(--logo-green)">T</div><b>Technology</b><p>Service delivery built on SIGConnect and the government cloud.</p></div>
-          <div class="pillar"><div class="dot" style="background:var(--navy)">C</div><b>Cyber</b><p>Protection of critical systems and data, resilience and awareness.</p></div>
-        </div>
-        <h3 class="sub">SIGConnect Modernisation</h3>
-        <p>From June 2026 to December 2030: hardware replacement, more bandwidth and redundancy, and additional disaster recovery sites. The network will then be extended to rural transaction centres, schools, hospitals and police posts.</p>
-        <h3 class="sub">Core Values</h3>
-        <div class="values">
-          <span><b>Client Focused</b>Quality service to all SIG clients</span>
-          <span><b>Collaborative</b>Working across agencies</span>
-          <span><b>Innovative</b>Modern solutions suited to SIG</span>
-          <span><b>Sustainable</b>SIG-owned, maintainable solutions</span>
-          <span><b>Talent</b>Attracting and developing skilled officers</span>
-        </div>
-      </section>
-
-      <hr class="divider">
-
-      <!-- 5 -->
-      <section class="chapter" id="who">
-        <h2 class="sec">5. Organisation</h2>
-        <div class="text"><p>SIG ICT Services is part of the Ministry of Finance and Treasury, located at Lengakiki, Honiara. It is headed by the Director and has five teams.</p></div>
-        <div class="org">
-          <div class="top"><b>Director, SIG ICT Services</b><small>Steve Erehiru · EXT 1001</small></div>
-          <div class="stem"></div>
-          <div class="row">
-            <div class="unit"><b>Digital Transformation &amp; Strategic Projects</b><small>EXT 1028</small></div>
-            <div class="unit"><b>Corporate Services – ICT</b><small>EXT 1020</small></div>
-            <div class="unit"><b>Information Systems</b><small>EXT 1015</small></div>
-            <div class="unit"><b>Network Infrastructure</b><small>EXT 1011 · <span class="ph">or "Infrastructure Systems"?</span></small></div>
-            <div class="unit"><b>Client Support Services</b><small>EXT 1017</small></div>
-          </div>
-        </div>
-        <div class="jpp">
-          <h3 class="sub" style="margin-top:0">Next Gen Junior Professional Program</h3>
-          <p>Established in 2024, the program places ICT graduates at SIG ICT Services for on-the-job training and mentoring. Thirty graduates completed the first three cohorts and now work at SIG ICT Services, Customs, SINU and Our Telekom, among others. The program is supported by the Solomon Islands–Australia Partnership.</p>
-        </div>
-      </section>
-
-      <hr class="divider">
-
-      <!-- 6 -->
       <section class="chapter" id="work">
-        <h2 class="sec">6. Support, Documents and Contacts</h2>
+        <h2 class="sec">4. Support, Documents and Contacts</h2>
         <h3 class="sub" style="margin-top:6px">ICT Helpdesk (SIG Staff)</h3>
         <ol class="steps">
           <li><div>Requests are sent by email to <a href="mailto:helpdesk@sig.gov.sb">helpdesk@sig.gov.sb</a>, with the officer's name, ministry, extension and a description of the issue.</div></li>
@@ -376,7 +298,7 @@
         <p style="margin-top:12px"><b>Links:</b> <a href="http://www.mof.gov.sb/Homepage.aspx">Ministry of Finance and Treasury</a></p>
 
         <h3 class="sub">Express Directory</h3>
-        <p>Direct contact details for SIG ICT Services staff.</p>
+        <p>Direct contact details for SIG ICT Services staff. <span class="ph">To be updated to the seven current teams and their extensions</span></p>
         <table class="dir">
           <thead><tr><th>Office</th><th>Contact</th></tr></thead>
           <tbody>

@@ -28,6 +28,7 @@ David Air (Cybersecurity Technical Adviser, SIG-ICTS) asked the NextGen team to 
 
 - All "Before Director review" findings in `AUDIT.md` are fixed, along with most accessibility and CSS findings (see the Fix log).
 - Visual check done at 1280, 850 and 360px wide, with three tweaks (V1–V3 in the Fix log).
+- After peer review, Sections 4 (Strategic Direction) and 5 (Organisation) were removed; the page now has four sections.
 
 ## Using edit mode in a feedback session
 
@@ -63,21 +64,22 @@ The canvas never changes `index.html`. Ideas agreed on the board are then made o
 4. **Section structure:**
    1. History, in 4 eras: Establishment 2003–2013, Network Rollout 2013–2018, Strategy and Security 2019–2023, Current Period 2024–2026
    2. Current Operations: key figures, SIGConnect growth bars, systems hosted
-   3. Services: mandate and purpose, three service levels plus the official long descriptions, intro video, service catalogue, Essential Services
-   4. Strategic Direction 2026–2030: four pillars, SIGConnect modernisation, core values
-   5. Organisation: org chart (Director plus five teams), Next Gen Junior Professional Program
-   6. Support, Documents and Contacts: helpdesk, documents (real PDF links), Express Directory, location
+   3. Services: mandate and purpose, three service levels plus the official long descriptions, intro video, Teams (one dropdown per team), Essential Services
+   4. Support, Documents and Contacts: helpdesk, documents (real PDF links), Express Directory, location
 5. **All usable content from the live page is carried over** (29 Nov): the About text, the official service-level texts, Essential Services, the YouTube intro video (`ceKyByFJA-k`), all 8 documents with their real URLs, the Ministry of Finance link, the Express Directory with full titles, the location text, the Lengakiki Strip address, the contact form link and Facebook. Grammar fixes only.
 6. **Design rules (standing preferences):**
    - Never split running text into multiple columns; card grids are fine.
    - No cards or callouts with a thin coloured vertical bar down one side.
    - Deliverables are files that work as-is on GitHub Pages.
 7. **Placeholders** are shown as dashed yellow boxes (`<span class="ph">`). The banner at the top of the page explains them. Remove the banner (`.mock-ribbon`) and the `.ph` styling before anything goes live.
+8. **Sections 4 and 5 removed after peer review (3 December 2026).** "Strategic Direction 2026–2030" (four pillars, SIGConnect modernisation, core values) and "Organisation" (org chart, Next Gen Junior Professional Program panel) were taken off the page for now and may return later. The old version is in git history (commit `ccd5395` and earlier). Their facts are kept in `sources.html` under "Not on the page".
+9. **Seven teams confirmed (3 December 2026).** SIG ICTS staff confirmed seven teams: Onsite Support, Client Services, Desktop Support, Information Systems, Cybersecurity, Infrastructure and Networking. The Service Catalogue in Section 3 was replaced by a "Teams" list with one dropdown per team. The Express Directory is kept as carried over from the live page (five old divisions) and flagged as out of date with a placeholder.
 
 ## Still to confirm (needs people inside SIG ICTS)
 
 - **Name change:** when "ICT Support Unit (ICTSU)" officially became "SIG ICT Services". 2016 documents already say SIG ICTS, but media and MoFT's 2025–27 Corporate Plan still say ICTSU. It is left off the timeline.
-- **Team name:** "Network Infrastructure" (live page) or "Infrastructure Systems" (a Sept 2026 job form)?
+- **Team descriptions:** the one-line description of each of the seven teams was drafted from the team names and the old service list; check each with the team leads, especially which team handles email and user accounts, and which handles the Technical Standard and ICT procurement advice.
+- **Express Directory update:** extensions and Deputy Director (or team lead) titles for the seven teams. The directory still lists the five old divisions, including "Network Infrastructure".
 - **Message from the Director:** placeholder at the end of Section 1.
 - **Helpdesk figures:** requests resolved per year (placeholder tile).
 - **Office details:** opening days (Mon–Fri?) and the helpdesk ticket process.
@@ -87,7 +89,7 @@ The canvas never changes `index.html`. Ideas agreed on the board are then made o
 
 ## Known gaps in the mockup
 
-- **Print sheets are out of date:** they predate the audit fixes and show a placeholder crest and a text "SIG ICT Services" badge instead of the real logos. Fetching the logos failed, so the sheets need regenerating with Chrome available.
+- **Print sheets are out of date:** they predate the audit fixes and show a placeholder crest and a text "SIG ICT Services" badge instead of the real logos. They also still show the removed Strategic Direction and Organisation sections. Fetching the logos failed, so the sheets need regenerating with Chrome available.
 - **Map:** the Google Map is a placeholder ("keep the existing map embed from the current page").
 - **Before going live:** see the "Before going live" rows in `AUDIT.md`: P1–P16 (banner, placeholders, crest, Translate box, `href="#"` links, map, video note, fallbacks, page chrome), L1 (Ministry of Finance link, http only), and H11 (820px/900px breakpoint mismatch; marked Optional in the audit). Also:
   - Remove the `<script src="editor.js" defer></script>` line from `index.html` and delete `editor.js` and `canvas.html`.
@@ -103,7 +105,7 @@ The canvas never changes `index.html`. Ideas agreed on the board are then made o
 - June 2013: SIGConnect launched (85 Honiara offices). Dec 2016: 5,350 users across 110 Honiara agencies and 48 in the provinces. 2019: more than 6,000 users. 2025: 200+ offices and 7,500+ daily active users.
 - 2018–20: Security Operations Centre built up with Australia's Cyber Cooperation Program. Nov 2021: eight-project ICT package (about SBD 8.9 million).
 - 2024: Junior Professional Program begins (30 graduates over 3 cohorts). Nov 2025: Noro Data Centre opens (AUD 1.3 million). Sept 2025: Digital Strategy 2026–2030 published. (The 2026 SIEMIS hosting agreement with MEHRD is now "To confirm"; see above.)
-- Director: Steve Erehiru (named in the 2025 strategy).
+- Director: Steve Erehiru (named in the 2025 strategy). No longer on the page since Section 5 was removed; kept in `sources.html`.
 
 ## Email reply to David (neatened draft; check whether it was sent)
 
