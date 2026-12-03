@@ -29,6 +29,7 @@ David Air (Cybersecurity Technical Adviser, SIG-ICTS) asked the NextGen team to 
 - All "Before Director review" findings in `AUDIT.md` are fixed, along with most accessibility and CSS findings (see the Fix log).
 - Visual check done at 1280, 850 and 360px wide, with three tweaks (V1–V3 in the Fix log).
 - After peer review, Sections 4 (Strategic Direction) and 5 (Organisation) were removed; the page now has four sections.
+- David Air reviewed the draft (3 December 2026): approved to show the Director. The sections were reordered so that Services and Support come first (decision 10).
 
 ## Using edit mode in a feedback session
 
@@ -61,11 +62,11 @@ The canvas never changes `index.html`. Ideas agreed on the board are then made o
    - Section headings are a number and a title, one size, with no "Chapter" label.
    - Third person throughout ("SIG ICT Services…", never "we" or "our").
    - Short, direct sentences, with no friendly or storytelling phrasing.
-4. **Section structure:**
-   1. History, in 4 eras: Establishment 2003–2013, Network Rollout 2013–2018, Strategy and Security 2019–2023, Current Period 2024–2026
-   2. Current Operations: key figures, SIGConnect growth bars, systems hosted
-   3. Services: mandate and purpose, three service levels plus the official long descriptions, intro video, Teams (one dropdown per team), Essential Services
-   4. Support, Documents and Contacts: helpdesk, documents (real PDF links), Express Directory, location
+4. **Section structure** (order since 3 December 2026, decision 10):
+   1. Services (`#do`): mandate and purpose, three service levels plus the official long descriptions, intro video, Teams (one dropdown per team), Essential Services
+   2. Support, Documents and Contacts (`#work`): helpdesk, documents (real PDF links), Express Directory, location
+   3. History (`#came-from`), in 4 eras: Establishment 2003–2013, Network Rollout 2013–2018, Strategy and Security 2019–2023, Current Period 2024–2026
+   4. Current Operations (`#now`): key figures, SIGConnect growth bars, systems hosted
 5. **All usable content from the live page is carried over** (29 Nov): the About text, the official service-level texts, Essential Services, the YouTube intro video (`ceKyByFJA-k`), all 8 documents with their real URLs, the Ministry of Finance link, the Express Directory with full titles, the location text, the Lengakiki Strip address, the contact form link and Facebook. Grammar fixes only.
 6. **Design rules (standing preferences):**
    - Never split running text into multiple columns; card grids are fine.
@@ -73,14 +74,16 @@ The canvas never changes `index.html`. Ideas agreed on the board are then made o
    - Deliverables are files that work as-is on GitHub Pages.
 7. **Placeholders** are shown as dashed yellow boxes (`<span class="ph">`). The banner at the top of the page explains them. Remove the banner (`.mock-ribbon`) and the `.ph` styling before anything goes live.
 8. **Sections 4 and 5 removed after peer review (3 December 2026).** "Strategic Direction 2026–2030" (four pillars, SIGConnect modernisation, core values) and "Organisation" (org chart, Next Gen Junior Professional Program panel) were taken off the page for now and may return later. The old version is in git history (commit `4ee6780` and earlier). Their facts are kept in `sources.html` under "Not on the page".
-9. **Seven teams confirmed (3 December 2026).** SIG ICTS staff confirmed seven teams: Onsite Support, Client Services, Desktop Support, Information Systems, Cybersecurity, Infrastructure and Networking. The Service Catalogue in Section 3 was replaced by a "Teams" list with one dropdown per team. The Express Directory is kept as carried over from the live page (five old divisions) and flagged as out of date with a placeholder.
+9. **Seven teams confirmed (3 December 2026).** SIG ICTS staff confirmed seven teams: Onsite Support, Client Services, Desktop Support, Information Systems, Cybersecurity, Infrastructure and Networking. The Service Catalogue in the Services section (then Section 3) was replaced by a "Teams" list with one dropdown per team. The Express Directory is kept as carried over from the live page (five old divisions) and flagged as out of date with a placeholder.
+10. **David Air's feedback (3 December 2026).** The draft is approved to show the Director, with one change: the information people need most often comes first. The sections were reordered from History, Current Operations, Services, Support to Services, Support, History, Current Operations. Content and section ids are unchanged; the H2s, side navigation and `sources.html` tables were renumbered. David suggested removing the intro video because it is old; it stays until the Director decides (see "Still to confirm").
 
 ## Still to confirm (needs people inside SIG ICTS)
 
 - **Name change:** when "ICT Support Unit (ICTSU)" officially became "SIG ICT Services". 2016 documents already say SIG ICTS, but media and MoFT's 2025–27 Corporate Plan still say ICTSU. It is left off the timeline.
 - **Team descriptions:** the one-line description of each of the seven teams was drafted from the team names and the old service list; check each with the team leads, especially which team handles email and user accounts, and which handles the Technical Standard and ICT procurement advice.
 - **Express Directory update:** extensions and Deputy Director (or team lead) titles for the seven teams. The directory still lists the five old divisions, including "Network Infrastructure".
-- **Message from the Director:** placeholder at the end of Section 1.
+- **Message from the Director:** placeholder at the end of Section 3 (History).
+- **Intro video:** the Director to decide whether to keep the YouTube intro video in Section 1 (Services). David Air suggested removing it because it is old.
 - **Helpdesk figures:** requests resolved per year (placeholder tile).
 - **Office details:** opening days (Mon–Fri?) and the helpdesk ticket process.
 - **Systems Hosted list:** which systems are still current (check with Information Systems).
@@ -89,6 +92,7 @@ The canvas never changes `index.html`. Ideas agreed on the board are then made o
 
 ## Known gaps in the mockup
 
+- **Print PDF out of date:** `print/SIG-ICTS-page-print.pdf` still shows the old section order (History first). Reprint it from `index.html` (see "Where everything is").
 - **Map:** the Google Map is a placeholder ("keep the existing map embed from the current page").
 - **Before going live:** see the "Before going live" rows in `AUDIT.md`: P1–P16 (banner, placeholders, crest, Translate box, `href="#"` links, map, video note, fallbacks, page chrome), L1 (Ministry of Finance link, http only), and H11 (820px/900px breakpoint mismatch; marked Optional in the audit). Also:
   - Remove the `<script src="editor.js" defer></script>` line from `index.html` and delete `editor.js` and `canvas.html`.
