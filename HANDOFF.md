@@ -20,8 +20,8 @@ David Air (Cybersecurity Technical Adviser, SIG-ICTS) asked the NextGen team to 
   - `AUDIT.md`: light audit of the mockup (facts, tone, design rules, links, accessibility, production clean-up), with a Fix log at the end recording what was changed
   - `editor.js`: drag-and-drop edit mode for feedback sessions, opened by adding `?edit` to the page address. "Download index.html" gives a clean copy of the page and "Download changes" gives `changes.md`, a list of what was edited, moved, added or deleted.
   - `canvas.html`: ideas canvas for free brainstorming. It lays the page's blocks out on a large board that can be rearranged freely, like Canva or draw.io. It is a sketchpad only and does not change `index.html`.
-  - `print/SIG-ICTS-page-print.pdf`: the whole page as a 9-page A4 portrait PDF (3 December 2026), printed from `index.html` with headless Chrome (backgrounds off). Its "Fact-check & sources" link was changed to the GitHub Pages address of `sources.html`, so the PDF carries no local file path. Reprint it after any change to the page.
-- **Printing:** the page also prints directly from Edge or Chrome (Ctrl+P, A4 portrait). It keeps the portal colours, opens every dropdown, replaces the video and map with one line each, and starts each section on a new page (print entries in the `AUDIT.md` Fix log).
+  - `print/SIG-ICTS-page-print.pdf`: the whole page as a 9-page A4 portrait PDF (3 December 2026, new section order, sections run on), printed with headless Chrome (backgrounds off) from the live GitHub Pages site (https://reversalredgarnet.github.io/SIG-ICTS-Page/), so its links carry no local file path. Push first, then reprint from the live site after any change to the page.
+- **Printing:** the page also prints directly from Edge or Chrome (Ctrl+P, A4 portrait). It keeps the portal colours, opens every dropdown, replaces the video and map with one line each, and runs the sections on without page breaks, keeping headings with what follows (print entries in the `AUDIT.md` Fix log).
 - No build step. Plain HTML, CSS and JavaScript with relative paths. Logos, the intro video and the Roboto font load from the internet; edit mode also loads SortableJS from jsDelivr.
 
 ## Status (3 December 2026)
@@ -92,7 +92,6 @@ The canvas never changes `index.html`. Ideas agreed on the board are then made o
 
 ## Known gaps in the mockup
 
-- **Print PDF out of date:** `print/SIG-ICTS-page-print.pdf` still shows the old section order (History first). Reprint it from `index.html` (see "Where everything is").
 - **Map:** the Google Map is a placeholder ("keep the existing map embed from the current page").
 - **Before going live:** see the "Before going live" rows in `AUDIT.md`: P1–P16 (banner, placeholders, crest, Translate box, `href="#"` links, map, video note, fallbacks, page chrome), L1 (Ministry of Finance link, http only), and H11 (820px/900px breakpoint mismatch; marked Optional in the audit). Also:
   - Remove the `<script src="editor.js" defer></script>` line from `index.html` and delete `editor.js` and `canvas.html`.

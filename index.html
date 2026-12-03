@@ -108,7 +108,7 @@
   @media print {
     .chapters, hr.divider { display: none; }
     .layout { display: block; }
-    .chapter ~ .chapter { break-before: page; } /* each section on a new page, except the first */
+    .chapter ~ .chapter h2.sec { margin-top: 18px; } /* sections run on; a little space above each later H2 */
     /* video: print a one-line link in place of the player */
     .video { position: static; aspect-ratio: auto; background: none; border-radius: 0; overflow: visible; margin: 14px 0; }
     .video iframe, .video-ph { display: none; }
@@ -120,6 +120,8 @@
     /* keep blocks whole and headings with what follows */
     .ev, .numbers, .numbers > div, .lvl, details.acc, tr, .steps, .steps li { break-inside: avoid; }
     h2.sec, h3.sub, .era { break-after: avoid; }
+    h3.sub + p:not(:last-child) { break-after: avoid; } /* an intro line (e.g. under "Teams") stays with the first block below it */
+    .growth { break-inside: avoid; break-after: avoid; } /* growth bars stay whole and with the users caption below them */
     details.acc summary::after, details.acc[open] summary::after { content: none; }
   }
 </style>
