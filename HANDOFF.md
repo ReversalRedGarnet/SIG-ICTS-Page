@@ -85,7 +85,7 @@ The canvas never changes `index.html`. Ideas agreed on the board are then made o
 - **Message from the Director:** placeholder at the end of Section 3 (History).
 - **Intro video:** the Director to decide whether to keep the YouTube intro video in Section 1 (Services). David Air suggested removing it because it is old.
 - **Helpdesk figures:** requests resolved per year (placeholder tile).
-- **Office details:** opening days (Mon–Fri?) and the helpdesk ticket process.
+- **Office details:** the helpdesk ticket process. (Opening days, Monday–Friday, were confirmed on 3 December 2026.)
 - **Systems Hosted list:** which systems are still current (check with Information Systems).
 - **MEHRD agreement (2026):** SIEMIS hosting moved to SIG ICT Services and four ICT positions added. The only source (MoFT vacancy notice) is offline and no Wayback copy was found on 3 Dec 2026; confirm with Information Systems.
 - **Other material:** past Directors and years (Smith Iniakwala was Director around 2019), photos (building, data centre, JPP graduates), and anything from David's NextGen history briefing.
@@ -106,7 +106,7 @@ The canvas never changes `index.html`. Ideas agreed on the board are then made o
 - 2011: Cabinet mandate. The unit began as a small unit in the Ministry of Finance, and Australia has supported it since 2003.
 - June 2013: SIGConnect launched (85 Honiara offices). Dec 2016: 5,350 users across 110 Honiara agencies and 48 in the provinces. 2019: more than 6,000 users. 2025: 200+ offices and 7,500+ daily active users.
 - 2018–20: Security Operations Centre built up with Australia's Cyber Cooperation Program. Nov 2021: eight-project ICT package (about SBD 8.9 million).
-- 2024: Junior Professional Program begins (30 graduates over 3 cohorts). Nov 2025: Noro Data Centre opens (AUD 1.3 million). Sept 2025: Digital Strategy 2026–2030 published. (The 2026 SIEMIS hosting agreement with MEHRD is now "To confirm"; see above.)
+- 2024: Junior Professional Program begins (30 graduates over 3 cohorts; figure to confirm with JPP staff, as the first cohort included continuing students). Nov 2025: Noro Data Centre opens (AUD 1.3 million). Sept 2025: Digital Strategy 2026–2030 published. (The 2026 SIEMIS hosting agreement with MEHRD is now "To confirm"; see above.)
 - Director: Steve Erehiru (named in the 2025 strategy). No longer on the page since Section 5 was removed; kept in `sources.html`.
 
 ## Email reply to David (neatened draft; check whether it was sent)
