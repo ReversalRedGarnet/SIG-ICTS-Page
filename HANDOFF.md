@@ -72,7 +72,7 @@ The canvas never changes `index.html`. Ideas agreed on the board are then made o
    - No cards or callouts with a thin coloured vertical bar down one side.
    - Deliverables are files that work as-is on GitHub Pages.
 7. **Placeholders** are shown as dashed yellow boxes (`<span class="ph">`). The banner at the top of the page explains them. Remove the banner (`.mock-ribbon`) and the `.ph` styling before anything goes live.
-8. **Sections 4 and 5 removed after peer review (3 December 2026).** "Strategic Direction 2026–2030" (four pillars, SIGConnect modernisation, core values) and "Organisation" (org chart, Next Gen Junior Professional Program panel) were taken off the page for now and may return later. The old version is in git history (commit `ccd5395` and earlier). Their facts are kept in `sources.html` under "Not on the page".
+8. **Sections 4 and 5 removed after peer review (3 December 2026).** "Strategic Direction 2026–2030" (four pillars, SIGConnect modernisation, core values) and "Organisation" (org chart, Next Gen Junior Professional Program panel) were taken off the page for now and may return later. The old version is in git history (commit `4ee6780` and earlier). Their facts are kept in `sources.html` under "Not on the page".
 9. **Seven teams confirmed (3 December 2026).** SIG ICTS staff confirmed seven teams: Onsite Support, Client Services, Desktop Support, Information Systems, Cybersecurity, Infrastructure and Networking. The Service Catalogue in Section 3 was replaced by a "Teams" list with one dropdown per team. The Express Directory is kept as carried over from the live page (five old divisions) and flagged as out of date with a placeholder.
 
 ## Still to confirm (needs people inside SIG ICTS)
