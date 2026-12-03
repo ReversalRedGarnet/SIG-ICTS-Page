@@ -200,3 +200,23 @@ table.dir tbody tr:nth-child(even) { background: #f7f7f7; }
 @media (max-width: 640px) {
   .translate { display: none; } /* mockup box would cover text on phones */
 }
+
+/* ---------- Print (A4 portrait) ---------- */
+@media print {
+  /* keep navy / olive backgrounds, so white text stays readable */
+  html, body, *, *::before, *::after {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  @page { size: A4; margin: 12mm; }
+  html, body, body > .wrap { background: #fff; } /* no light grey panel inside the margins (main wrapper only: the strip and footer .wrap keep their colours) */
+  .translate { display: none; }
+  /* A4 is narrower than the 820px breakpoint: undo the phone menu, show the full list in one wrapped row */
+  .nav-toggle { display: none; }
+  .site-nav ul { display: flex; flex-direction: row; }
+  .site-nav li + li { border-left: 1px solid rgba(255,255,255,.12); border-top: 0; }
+  .wordmark { display: inline; }
+  .footer-cols { grid-template-columns: 1fr 1fr 1fr; }
+  .site-footer { display: none; } /* link columns only; the olive .footer-bar (logo, copyright) stays */
+  .footer-bar { break-inside: avoid; } /* logo and copyright line stay together */
+}
