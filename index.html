@@ -35,7 +35,7 @@
   .story::before { content: ""; position: absolute; left: 99px; top: 0; bottom: 0; width: 2px; background: var(--olive); }
   .ev { position: relative; padding: 0 0 16px 124px; }
   .ev::after { content: ""; position: absolute; top: 21px; left: 91px; box-sizing: border-box; width: 18px; height: 18px; border-radius: 50%; background: var(--olive); border: 4px solid var(--bg); } /* centre 100px, level with the title */
-  .ev .box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; max-width: 640px; }
+  .ev .box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; } /* runs to the section's right edge, like the tables and dropdowns */
   .ev .yr { position: absolute; left: 0; top: 18px; width: 84px; text-align: right; white-space: nowrap; font-weight: 700; color: var(--gold); font-size: 20px; line-height: 1.2; }
   .ev h3 { margin: 2px 0 4px; color: var(--navy); font-size: 15.5px; }
   .ev p { margin: 0; font-size: 14px; }
@@ -72,7 +72,13 @@
   .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .video-ph { position: absolute; inset: 0; display: grid; place-items: center; color: #cfd9e4; font-size: 15px; text-align: center; padding: 20px; }
   .video-ph::before { content: "▶"; display: block; font-size: 40px; color: #fff; margin-bottom: 6px; }
-  .map-ph { background: #e9edf1; border-radius: var(--radius); min-height: 220px; display: grid; place-items: center; color: #6a7783; font-size: 14px; margin-top: 14px; }
+  .map-ph { background: #e9edf1; border-radius: var(--radius); min-height: 220px; display: grid; place-items: center; text-align: center; padding: 20px; color: #6a7783; font-size: 14px; margin-top: 14px; } /* text-align: wrapped lines stay centred on phones */
+
+  /* Teams: card grid, two columns (one on phones) */
+  .teams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .team { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px 14px; }
+  .team h4 { margin: 0 0 4px; color: var(--navy); font-size: 15px; font-weight: 700; line-height: 1.4; }
+  .team p { margin: 0; }
 
 
   /* growth bars, chips */
@@ -98,7 +104,7 @@
     .story::before { left: 12px; }
     .ev { padding: 0 0 18px 38px; }
     .ev::after { left: 4px; top: 18px; } /* centre 13px, on the line; level with the year */
-    .ev .box { max-width: none; }
+    .teams { grid-template-columns: 1fr; }
     .ev .yr { position: static; width: auto; text-align: left; white-space: normal; } /* year back inside the box */
     .numbers { grid-template-columns: 1fr 1fr; }
     .lvl.l1, .lvl.l2 { width: 100%; }
@@ -114,11 +120,11 @@
     .video iframe, .video-ph { display: none; }
     .video .video-print { display: block; margin: 0; }
     /* map: print a one-line note in place of the grey placeholder box */
-    .map-ph { display: block; place-items: normal; min-height: 0; background: none; border-radius: 0; color: inherit; font-size: inherit; }
+    .map-ph { display: block; place-items: normal; min-height: 0; padding: 0; background: none; border-radius: 0; color: inherit; font-size: inherit; }
     .map-ph > span { display: none; }
     .map-ph .map-print { display: block; margin: 0; text-align: left; }
     /* keep blocks whole and headings with what follows */
-    .ev, .numbers, .numbers > div, .lvl, details.acc, tr, .steps, .steps li { break-inside: avoid; }
+    .ev, .numbers, .numbers > div, .lvl, details.acc, .team, tr, .steps, .steps li { break-inside: avoid; }
     h2.sec, h3.sub, .era { break-after: avoid; }
     h3.sub + p:not(:last-child) { break-after: avoid; } /* an intro line (e.g. under "Teams") stays with the first block below it */
     .growth { break-inside: avoid; break-after: avoid; } /* growth bars stay whole and with the users caption below them */
@@ -195,24 +201,26 @@
         <details class="acc"><summary>Business Services Coordination (Projects)</summary><div class="body">Business Services Coordination relates directly to the development of services and systems that enable service delivery. Its core function is to manage the delivery of ICT projects across government, identify cross-functional relationships, and remove duplication and waste of resources. This component is managed and overseen directly by the Deputy Directors of SIG ICT Services.</div></details>
         <details class="acc"><summary>Operational Support</summary><div class="body">Operational Support relates to the consistent and effective delivery of core ICT services across government, through a developed services catalogue. One of the major issues facing SIG ICT Services is the move away from desktop support (break/fix) towards delivering other core business services. Many core ICT functions are standard across all ICT management, but new services are added as policies change, through the Strategic Advice and Innovation component, and as projects transition through Business Services Coordination.</div></details>
 
+        <h3 class="sub">Teams</h3>
+        <p>SIG ICT Services delivers its services through seven teams.</p>
+        <div class="teams">
+          <div class="team"><h4>Onsite Support</h4><p>Attends ministry offices to install, move and repair ICT equipment, and resolves issues that cannot be fixed remotely.</p></div>
+          <div class="team"><h4>Client Services</h4><p>The first point of contact for public officers. Receives requests through the ICT Helpdesk, logs and tracks them in the IT service management system, and manages official email and user accounts.</p></div>
+          <div class="team"><h4>Desktop Support</h4><p>Sets up, maintains and repairs computers, printers and standard software. Applies the SIG ICT Technical Standard and advises ministries on ICT purchases under the Pre-Qualified Arrangement.</p></div>
+          <div class="team"><h4>Information Systems</h4><p>Develops, hosts and supports ministry systems, including SIEMIS, and delivers digital transformation projects.</p></div>
+          <div class="team"><h4>Cybersecurity</h4><p>Monitors threats, protects government systems and data, and responds to incidents through the Security Operations Centre and Service Monitoring Centre.</p></div>
+          <div class="team"><h4>Infrastructure</h4><p>Runs the Honiara data centre and the government private cloud that host ministry systems, with backup and disaster recovery at the Noro Data Centre. Provides secure remote access for public officers.</p></div>
+          <div class="team"><h4>Networking</h4><p>Runs SIGConnect, the secure government network connecting over 200 offices in all provinces, including internet access and network equipment.</p></div>
+        </div>
+
+        <h3 class="sub">Essential Services</h3>
+        <p>SIG ICT Services provides essential support for public services and government service delivery. It does not deal with the general public.</p>
+
         <div class="video">
           <span class="video-ph">Video: Introduction to SIG ICT Services (existing video on the current page)</span>
           <iframe src="https://www.youtube.com/embed/ceKyByFJA-k" title="Introduction to SIG ICT Services" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           <p class="video-print" hidden>Video: Introduction to SIG ICT Services – <a href="https://www.youtube.com/watch?v=ceKyByFJA-k">https://www.youtube.com/watch?v=ceKyByFJA-k</a></p>
         </div>
-
-        <h3 class="sub">Teams</h3>
-        <p>SIG ICT Services delivers its services through seven teams.</p>
-        <details class="acc" open><summary>Onsite Support</summary><div class="body">Attends ministry offices to install, move and repair ICT equipment, and resolves issues that cannot be fixed remotely.</div></details>
-        <details class="acc"><summary>Client Services</summary><div class="body">The first point of contact for public officers. Receives requests through the ICT Helpdesk, logs and tracks them in the IT service management system, and manages official email and user accounts.</div></details>
-        <details class="acc"><summary>Desktop Support</summary><div class="body">Sets up, maintains and repairs computers, printers and standard software. Applies the SIG ICT Technical Standard and advises ministries on ICT purchases under the Pre-Qualified Arrangement.</div></details>
-        <details class="acc"><summary>Information Systems</summary><div class="body">Develops, hosts and supports ministry systems, including SIEMIS, and delivers digital transformation projects.</div></details>
-        <details class="acc"><summary>Cybersecurity</summary><div class="body">Monitors threats, protects government systems and data, and responds to incidents through the Security Operations Centre and Service Monitoring Centre.</div></details>
-        <details class="acc"><summary>Infrastructure</summary><div class="body">Runs the Honiara data centre and the government private cloud that host ministry systems, with backup and disaster recovery at the Noro Data Centre. Provides secure remote access for public officers.</div></details>
-        <details class="acc"><summary>Networking</summary><div class="body">Runs SIGConnect, the secure government network connecting over 200 offices in all provinces, including internet access and network equipment.</div></details>
-
-        <h3 class="sub">Essential Services</h3>
-        <p>SIG ICT Services provides essential support for public services and government service delivery. It does not deal with the general public.</p>
       </section>
 
       <hr class="divider">

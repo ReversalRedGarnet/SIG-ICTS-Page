@@ -63,7 +63,7 @@ The canvas never changes `index.html`. Ideas agreed on the board are then made o
    - Third person throughout ("SIG ICT Services…", never "we" or "our").
    - Short, direct sentences, with no friendly or storytelling phrasing.
 4. **Section structure** (order since 3 December 2026, decision 10):
-   1. Services (`#do`): mandate and purpose, three service levels plus the official long descriptions, intro video, Teams (one dropdown per team), Essential Services
+   1. Services (`#do`): mandate and purpose, three service levels plus the official long descriptions, Teams (one card per team, in a two-column grid), Essential Services, intro video
    2. Support, Documents and Contacts (`#work`): helpdesk, documents (real PDF links), Express Directory, location
    3. History (`#came-from`), in 4 eras: Establishment 2003–2013, Network Rollout 2013–2018, Strategy and Security 2019–2023, Current Period 2024–2026
    4. Current Operations (`#now`): key figures, SIGConnect growth bars, systems hosted

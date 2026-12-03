@@ -50,7 +50,7 @@
   .cv-body .text { max-width: 680px; }
   .cv-body .opener { padding: 10px 0; }
   .cv-body .story::before { display: block; }
-  .cv-split.numbers, .cv-split.pillars, .cv-split.values { grid-template-columns: 1fr; }
+  .cv-split.numbers, .cv-split.pillars, .cv-split.values, .cv-split.teams { grid-template-columns: 1fr; }
   .cv-split .ev { width: 100%; left: 0; text-align: left; padding: 0; }
   .cv-split .ev::after, .cv-split.story::before { display: none; }
   .cv-split .ev .box { max-width: none; display: block; }
@@ -143,7 +143,7 @@
   var STORE_KEY = 'sig-icts-canvas:' + location.pathname;
   var GAP = 16, COL_GAP = 80, MARGIN = 60, SECTION_W = 774, OPENER_W = 1032;
   var ZOOMS = [0.2, 0.25, 0.33, 0.5, 0.67, 0.8, 1, 1.25, 1.5, 2];
-  var SPLITTABLE = '.numbers, .chips, .pillars, .values, .story, .growth, ol.steps, .levels, .text, .cv-group';
+  var SPLITTABLE = '.numbers, .chips, .pillars, .values, .story, .growth, ol.steps, .levels, .text, .teams, .cv-group';
   var DARK = ['var(--navy)', 'var(--navy-3)', 'var(--olive-dark)', 'var(--gold)', 'var(--logo-blue)', 'var(--logo-green)'];
 
   var board = document.getElementById('cvBoard');
@@ -429,24 +429,38 @@
     var body = el.querySelector('.cv-body');
     var root = body.firstElementChild;
     if (!root || !root.matches(SPLITTABLE) || root.children.length < 2) {
-      status('Only groups such as tiles, timelines, chips, steps or accordions can be split');
+      status('Only groups such as tiles, timelines, chips, steps, team cards or accordions can be split');
       return;
     }
     var pieces = Array.prototype.slice.call(root.children);
     var baseX = parseFloat(el.style.left), baseY = parseFloat(el.style.top), width = parseFloat(el.style.width);
-    var pieceW = root.matches('.chips, .values, .numbers, .pillars') ? Math.max(160, Math.floor(width / 3) - GAP) : width;
+    var pieceW = root.matches('.chips, .values, .numbers, .pillars') ? Math.max(160, Math.floor(width / 3) - GAP)
+      : root.matches('.teams') ? Math.max(160, Math.floor((width - GAP) / 2)) : width;   // team cards: two per row, as on the page
     var perRow = Math.max(1, Math.floor((width + GAP) / (pieceW + GAP)));
     var z = parseInt(el.style.zIndex, 10) || 1, bg = el.dataset.bg, rowH = 0, x = baseX, y = baseY, col = 0;
+    /* cards below the group, in the same column: moved down if the pieces need more height */
+    var oldBottom = baseY + el.offsetHeight;
+    var below = cards().filter(function (c) {
+      var cx = parseFloat(c.style.left), cy = parseFloat(c.style.top);
+      return c !== el && cy >= oldBottom - 1 && cx < baseX + width && cx + c.offsetWidth > baseX;
+    });
     el.remove();
+    var newBottom = oldBottom;
     pieces.forEach(function (p) {
       var wrapper = root.cloneNode(false);
       wrapper.classList.add('cv-split');
       wrapper.appendChild(p.cloneNode(true));
       var c = makeCard({ kind: 'page', x: snapTo(x), y: snapTo(y), w: pieceW, z: z, bg: bg, html: wrapper.outerHTML });
       rowH = Math.max(rowH, c.offsetHeight);
+      newBottom = Math.max(newBottom, parseFloat(c.style.top) + c.offsetHeight);
       col++;
       if (col >= perRow) { col = 0; x = baseX; y += rowH + GAP; rowH = 0; } else { x += pieceW + GAP; }
     });
+    var shift = newBottom - oldBottom;
+    if (shift > 0) {
+      shift = snap ? Math.ceil(shift / 8) * 8 : Math.ceil(shift);
+      below.forEach(function (c) { c.style.top = (parseFloat(c.style.top) + shift) + 'px'; });
+    }
     select(null);
     commit();
     status('Split into ' + pieces.length + ' pieces');

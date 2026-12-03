@@ -37,6 +37,7 @@
     '.growth .lbl', '.growth .bar',
     '.chips > span',
     'details.acc > summary', 'details.acc > .body',
+    '.team > h4',
     '.lvl b', '.lvl small',
     '.pillar b', '.pillar p',
     '.values > span',
@@ -54,6 +55,7 @@
     { name: 'pillars', container: '.pillars', item: '.pillar' },
     { name: 'values', container: '.values', item: 'span' },
     { name: 'org', container: '.org .row', item: '.unit' },
+    { name: 'teams', container: '.teams', item: '.team' },
     { name: 'steps', container: 'ol.steps', item: 'li' },
     { name: 'table', container: 'main table.dir > tbody', item: 'tr' }
   ];
